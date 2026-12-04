@@ -7,7 +7,7 @@ license = "Apache-2.0"
 dependencies = ["rvc-core", "rvc-parsers", "rvc-intel", "rvc-integrations", "typer>=0.12", "rich>=13"]
 
 [project.scripts]
-rvc = "rvc_cli.main:app"
+rvc = "rvc_cli.main:main"
 
 [build-system]
 requires = ["hatchling"]
