@@ -1,7 +1,5 @@
 node_modules
 .next
-public/monaco
 test-results
 playwright-report
-e2e
-Dockerfile
+e2e/.auth

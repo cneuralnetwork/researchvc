@@ -1,4 +1,4 @@
-# Local development stack: PostgreSQL (pgvector), Redis, MinIO, API, worker, web.
+# Local development stack: PostgreSQL (pgvector), Redis, S3-compatible storage (SeaweedFS), API, worker, web.
 #   make dev        → docker compose up --build
 # Everything runs without paid services. Change secrets before exposing anything.
 x-api-env: &api-env
@@ -8,10 +8,10 @@ x-api-env: &api-env
   RVC_SECRET_KEY: ${RVC_SECRET_KEY:-dev-only-secret-key-change-me-0000000000}
   RVC_STORAGE_BACKEND: ${RVC_STORAGE_BACKEND:-s3}
   RVC_STORAGE_PATH: /data/storage
-  RVC_S3_ENDPOINT: http://minio:9000
+  RVC_S3_ENDPOINT: http://s3:8333
   RVC_S3_BUCKET: researchvc
-  RVC_S3_ACCESS_KEY: ${MINIO_ROOT_USER:-rvc-minio}
-  RVC_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-rvc-minio-secret}
+  RVC_S3_ACCESS_KEY: ${RVC_S3_ACCESS_KEY:-rvc-dev}
+  RVC_S3_SECRET_KEY: ${RVC_S3_SECRET_KEY:-rvc-dev-secret}
   RVC_PUBLIC_URL: http://localhost:8000
   RVC_CORS_ORIGINS: '["http://localhost:3000"]'
 
@@ -26,19 +26,18 @@ services:
     image: redis:7-alpine
     ports: ["6379:6379"]
     healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 20}
-  minio:
-    image: minio/minio:latest
-    command: server /data --console-address :9001
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-rvc-minio}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-rvc-minio-secret}
-    volumes: [miniodata:/data]
-    ports: ["9000:9000", "9001:9001"]
-    healthcheck: {test: ["CMD", "mc", "ready", "local"], interval: 5s, retries: 20}
-  minio-init:
-    image: minio/mc:latest
-    depends_on: {minio: {condition: service_healthy}}
-    entrypoint: ["/bin/sh", "-c", "mc alias set local http://minio:9000 $${MINIO_ROOT_USER:-rvc-minio} $${MINIO_ROOT_PASSWORD:-rvc-minio-secret} && mc mb -p local/researchvc"]
+  s3:
+    # S3-compatible object storage (SeaweedFS). Any S3 service works: set RVC_S3_* accordingly.
+    image: chrislusf/seaweedfs:latest
+    command: server -s3 -dir=/data
+    volumes: [s3data:/data]
+    ports: ["8333:8333"]
+    healthcheck: {test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8333 || exit 1"], interval: 5s, retries: 30}
+  s3-init:
+    build: {context: ., dockerfile: infrastructure/docker/api.Dockerfile}
+    environment: *api-env
+    depends_on: {s3: {condition: service_healthy}}
+    command: ["python", "-c", "import boto3,os;c=boto3.client('s3',endpoint_url=os.environ['RVC_S3_ENDPOINT'],aws_access_key_id=os.environ['RVC_S3_ACCESS_KEY'],aws_secret_access_key=os.environ['RVC_S3_SECRET_KEY'],region_name='us-east-1');b=os.environ['RVC_S3_BUCKET'];[c.create_bucket(Bucket=b) for _ in [0] if b not in [x['Name'] for x in c.list_buckets().get('Buckets',[])]]"]
   migrate:
     build: {context: ., dockerfile: infrastructure/docker/api.Dockerfile}
     environment: *api-env
@@ -52,7 +51,7 @@ services:
     depends_on:
       migrate: {condition: service_completed_successfully}
       redis: {condition: service_healthy}
-      minio-init: {condition: service_completed_successfully}
+      s3-init: {condition: service_completed_successfully}
   worker:
     build: {context: ., dockerfile: infrastructure/docker/api.Dockerfile}
     environment: *api-env
@@ -60,9 +59,9 @@ services:
     command: ["rvc-worker"]
     depends_on: {migrate: {condition: service_completed_successfully}}
   web:
-    build: {context: apps/web, dockerfile: Dockerfile}
+    build: {context: apps/web, dockerfile: Dockerfile, args: {RVC_API_URL: "http://api:8000"}}
     environment: {RVC_API_URL: "http://api:8000"}
     ports: ["3000:3000"]
     depends_on: [api]
 
-volumes: {pgdata: {}, miniodata: {}, storage: {}}
+volumes: {pgdata: {}, s3data: {}, storage: {}}

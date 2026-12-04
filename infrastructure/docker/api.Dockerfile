@@ -1,15 +1,15 @@
 # Production image for the API server and the background worker (same image, different command).
 FROM python:3.12-slim AS build
-ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 COPY --from=ghcr.io/astral-sh/uv:0.5 /uv /usr/local/bin/uv
 WORKDIR /src
-COPY pyproject.toml uv.lock* ./
+COPY pyproject.toml uv.lock* README.md* ./
 COPY packages ./packages
 COPY apps/api ./apps/api
 COPY apps/worker ./apps/worker
-RUN uv venv /opt/venv && VIRTUAL_ENV=/opt/venv uv pip install --no-cache \
-      ./packages/core ./packages/parsers ./packages/intelligence ./packages/integrations ./packages/cli \
-      ./packages/sdk ./apps/api ./apps/worker
+RUN uv build --all-packages --wheel -o /wheels \
+ && uv venv --python /usr/local/bin/python3 /opt/venv \
+ && VIRTUAL_ENV=/opt/venv uv pip install --no-cache /wheels/*.whl
 
 FROM python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/* \

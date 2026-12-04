@@ -1073,3 +1073,8 @@ export function projectApi(org: string, project: string) {
 }
 
 export type ProjectApi = ReturnType<typeof projectApi>;
+
+// ---------------------------------------------------------------------------- allowed workflow states (mirrors rvc_core.research)
+
+export const HYPOTHESIS_STATES = ["proposed", "investigating", "supported", "contradicted", "inconclusive", "abandoned", "superseded"] as const;
+export const REVIEW_STATES = ["open", "addressed", "wontfix", "deferred"] as const;

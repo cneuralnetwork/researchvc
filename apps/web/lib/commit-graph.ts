@@ -62,7 +62,10 @@ export function computeLanes(commits: LaneInput[]): { rows: LaneRow[]; maxWidth:
 
     c.parents.forEach((p, idx) => {
       const existing = lanes.indexOf(p);
-      if (existing !== -1) {
+      // The first parent stays on this commit's lane even if another lane already awaits it;
+      // both lanes then converge on the parent's row (into the lowest waiting lane).
+      const keepOwnLane = idx === 0 && lanes[lane] === null;
+      if (existing !== -1 && !keepOwnLane) {
         bottom.push({ from: lane, to: existing });
         return;
       }

@@ -28,7 +28,6 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, React.SelectHTML
 );
 
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
-  // eslint-disable-next-line jsx-a11y/label-has-associated-control
   return <label className={cn("mb-1 block text-xs font-medium text-fg-muted", className)} {...props} />;
 }
 

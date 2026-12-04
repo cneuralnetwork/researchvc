@@ -8,3 +8,6 @@ playwright/.cache/
 *.tsbuildinfo
 next-env.d.ts
 e2e/.auth/
+e2e/.auth/
+test-results/
+playwright-report/

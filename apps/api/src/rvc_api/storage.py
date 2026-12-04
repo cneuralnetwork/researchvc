@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import io
+import threading
 import time
 from pathlib import Path
 
@@ -24,16 +25,34 @@ from rvc_core.store import ObjectStore
 from .config import get_settings
 
 
+_s3_client = None
+_s3_lock = threading.Lock()
+
+
+def s3_client():
+    """One shared, thread-safe boto3 client per process (created eagerly at app startup)."""
+    global _s3_client
+    with _s3_lock:
+        if _s3_client is None:
+            import boto3
+
+            s = get_settings()
+            _s3_client = boto3.client("s3", endpoint_url=s.s3_endpoint, aws_access_key_id=s.s3_access_key,
+                                      aws_secret_access_key=s.s3_secret_key, region_name=s.s3_region)
+        return _s3_client
+
+
+def reset_s3_client() -> None:
+    global _s3_client
+    _s3_client = None
+
+
 class S3Store(ObjectStore):
     def __init__(self, root: Path, repo_id: str):
         super().__init__(root, fsync=False)
-        import boto3
-
-        s = get_settings()
-        self.bucket = s.s3_bucket
+        self.bucket = get_settings().s3_bucket
         self.prefix = f"repos/{repo_id}/objects/"
-        self.s3 = boto3.client("s3", endpoint_url=s.s3_endpoint, aws_access_key_id=s.s3_access_key,
-                               aws_secret_access_key=s.s3_secret_key, region_name=s.s3_region)
+        self.s3 = s3_client()
 
     def _key(self, oid: str) -> str:
         return self.prefix + oid

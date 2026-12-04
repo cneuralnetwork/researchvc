@@ -56,6 +56,11 @@ def create_app(create_tables: bool | None = None) -> FastAPI:
             sentry_sdk.init(dsn=s.sentry_dsn, send_default_pii=False)
         except ImportError:
             log.warning("RVC_SENTRY_DSN set but sentry-sdk is not installed")
+    if s.storage_backend == "s3":
+        from .storage import reset_s3_client, s3_client
+
+        reset_s3_client()
+        s3_client()  # create in the main thread; shared by request threads
     if create_tables or (create_tables is None and s.database_url.startswith("sqlite")):
         Base.metadata.create_all(engine())
 
