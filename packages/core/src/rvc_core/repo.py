@@ -954,8 +954,7 @@ class Repository:
         if not tv:
             raise ObjectNotFound(f"target entity {target} is not in the current research state")
         if edge_type in PROVENANCE_TYPES and (review_status or "accepted") != "rejected":
-            g = self.load_index_graph()
-            if g.would_create_provenance_cycle(source, target):
+            if self._provenance_reaches(target, source):
                 raise ValidationError(f"{edge_type} {source} -> {target} would create a provenance cycle")
         payload = {
             "type": edge_type,
@@ -970,6 +969,26 @@ class Repository:
         eid = self.put("edge", payload)
         self.index.set_edge(edge_key(edge_type, source, target), eid)
         return eid
+
+    def _provenance_reaches(self, start: str, goal: str) -> bool:
+        """DFS over provenance edges using only index edge keys (no object loads)."""
+        if start == goal:
+            return True
+        adj: dict[str, list[str]] = {}
+        for k in self.index.edges():
+            t, s_, d = split_edge_key(k)
+            if t in PROVENANCE_TYPES:
+                adj.setdefault(s_, []).append(d)
+        stack, seen = [start], set()
+        while stack:
+            cur = stack.pop()
+            if cur == goal:
+                return True
+            if cur in seen:
+                continue
+            seen.add(cur)
+            stack.extend(adj.get(cur, ()))
+        return False
 
     def remove_edge(self, edge_type: str, source: str, target: str) -> None:
         k = edge_key(edge_type, source, target)

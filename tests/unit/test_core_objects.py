@@ -74,7 +74,7 @@ def test_interrupted_write_leaves_no_object(tmp_path, monkeypatch):
     with pytest.raises(KeyboardInterrupt):
         s.put_stream(Boom(b"abc"), size_hint=3)
     assert list(s.all_ids()) == []
-    assert list(s.tmp.iterdir()) == []
+    assert not s.tmp.exists() or list(s.tmp.iterdir()) == []
 
 
 @pytest.mark.parametrize("bad", ["../x", "/etc/passwd", "a/../../b", ".rvc/HEAD", "C:/x", "a\\b", ""])

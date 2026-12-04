@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* Theme is chosen by data-theme on <html> (set before paint by an inline script). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-subtle: #f7f7f8;
+  --bg-muted: #efeff1;
+  --bg-hover: #ececef;
+  --bg-elevated: #ffffff;
+  --fg: #18181b;
+  --fg-muted: #52525b;
+  --fg-subtle: #71717a;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #2856d6;
+  --accent-hover: #2149bb;
+  --accent-fg: #ffffff;
+  --accent-soft: #e9efff;
+  --ring: #2856d6;
+
+  --success: #15803d;
+  --success-soft: #e8f6ee;
+  --danger: #c62828;
+  --danger-soft: #fdecec;
+  --warning: #a16207;
+  --warning-soft: #fdf6e3;
+  --stale: #c2410c;
+  --stale-soft: #fff0e6;
+  --info: #475569;
+  --info-soft: #eef1f5;
+  --ai: #6d28d9;
+  --ai-soft: #f3edfd;
+
+  --diff-add: #e6f6ea;
+  --diff-del: #fdeceb;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111113;
+  --bg-subtle: #18181b;
+  --bg-muted: #222226;
+  --bg-hover: #27272b;
+  --bg-elevated: #1c1c1f;
+  --fg: #ececef;
+  --fg-muted: #a8a8b0;
+  --fg-subtle: #8b8b94;
+  --border: #2b2b30;
+  --border-strong: #3a3a40;
+  --accent: #6b8eff;
+  --accent-hover: #87a3ff;
+  --accent-fg: #0b1020;
+  --accent-soft: #1d2540;
+  --ring: #87a3ff;
+
+  --success: #4ade80;
+  --success-soft: #142a1d;
+  --danger: #f87171;
+  --danger-soft: #341818;
+  --warning: #facc15;
+  --warning-soft: #2e2810;
+  --stale: #fb923c;
+  --stale-soft: #33200f;
+  --info: #a3b1c6;
+  --info-soft: #1e232b;
+  --ai: #c4a5ff;
+  --ai-soft: #271d3d;
+
+  --diff-add: #13291b;
+  --diff-del: #34191a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-subtle: var(--bg-subtle);
+  --color-muted: var(--bg-muted);
+  --color-hover: var(--bg-hover);
+  --color-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-stale: var(--stale);
+  --color-stale-soft: var(--stale-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-ai: var(--ai);
+  --color-ai-soft: var(--ai-soft);
+  --color-diff-add: var(--diff-add);
+  --color-diff-del: var(--diff-del);
+  --shadow-pop: var(--shadow);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* React Flow theming via tokens */
+.rvc-flow {
+  --xy-background-color: var(--bg-subtle);
+  --xy-edge-stroke: var(--border-strong);
+  --xy-minimap-background-color: var(--bg);
+  --xy-controls-button-background-color: var(--bg-elevated);
+  --xy-controls-button-background-color-hover: var(--bg-hover);
+  --xy-controls-button-color: var(--fg);
+  --xy-controls-button-border-color: var(--border);
+  --xy-attribution-background-color: transparent;
+}
+.rvc-flow .react-flow__edge-text {
+  fill: var(--fg-muted);
+  font-size: 10px;
+}
+.rvc-flow .react-flow__edge-textbg {
+  fill: var(--bg-subtle);
+}
+
+/* KaTeX should inherit text colour */
+.katex {
+  font-size: 1.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

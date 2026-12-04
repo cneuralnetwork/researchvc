@@ -93,7 +93,8 @@ class ObjectStore:
 
     def put_stream(self, src: BinaryIO, size_hint: int | None = None) -> tuple[str, int]:
         """Stream ``src`` into the store without loading it in memory. Returns (id, size)."""
-        compress = size_hint is not None and size_hint <= self.compress_limit
+        first = src.read(CHUNK)
+        compress = size_hint is not None and size_hint <= self.compress_limit and _compressible(first)
         h = hashlib.sha256()
         size = 0
         f, tmp = self._tmpfile()
@@ -101,18 +102,22 @@ class ObjectStore:
             with f:
                 if compress:
                     f.write(b"Z")
-                    comp = zlib.compressobj(6)
-                    while chunk := src.read(CHUNK):
+                    comp = zlib.compressobj(6 if (size_hint or 0) < 8 * CHUNK else 1)
+                    chunk = first
+                    while chunk:
                         h.update(chunk)
                         size += len(chunk)
                         f.write(comp.compress(chunk))
+                        chunk = src.read(CHUNK)
                     f.write(comp.flush())
                 else:
                     f.write(b"R")
-                    while chunk := src.read(CHUNK):
+                    chunk = first
+                    while chunk:
                         h.update(chunk)
                         size += len(chunk)
                         f.write(chunk)
+                        chunk = src.read(CHUNK)
                 f.flush()
                 if self.fsync:
                     os.fsync(f.fileno())
@@ -217,6 +222,14 @@ class ObjectStore:
 
     def delete(self, oid: str) -> None:
         self.path_for(oid).unlink(missing_ok=True)
+
+
+def _compressible(sample: bytes) -> bool:
+    """Store already-compressed data (checkpoints, parquet, images) raw: compression wastes CPU."""
+    if len(sample) < 4096:
+        return True
+    probe = sample[:65536]
+    return len(zlib.compress(probe, 1)) < 0.9 * len(probe)
 
 
 class _ZlibReader(io.RawIOBase):
