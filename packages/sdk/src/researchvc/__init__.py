@@ -189,7 +189,7 @@ class Run:
         _active.run = self
         return self
 
-    def __exit__(self, exc_type, exc, tb) -> bool:
+    def __exit__(self, exc_type, exc, tb) -> None:
         _active.run = None
         if exc_type is None:
             self.finish("succeeded")
@@ -202,7 +202,6 @@ class Run:
             except RuntimeError:
                 pass
             self.finish("failed", error=err)
-        return False
 
 
 def start_run(name: str, config: dict | None = None, *, tags: list[str] | None = None, group: str | None = None,

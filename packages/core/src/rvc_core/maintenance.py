@@ -37,9 +37,9 @@ def root_ids(repo: Repository, include_reflogs: bool = True) -> set[str]:
     if h:
         roots.add(h)
     for name in ("MERGE_HEAD", "ORIG_HEAD"):
-        v = repo._read_state(name)
-        if v:
-            roots.add(v)
+        state = repo._read_state(name)
+        if state:
+            roots.add(state)
     # staged state is reachable too
     for _, (_, vid) in repo.index.entities().items():
         roots.add(vid)

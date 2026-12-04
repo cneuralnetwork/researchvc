@@ -83,7 +83,8 @@ def _merge_json(base: object, ours: object, theirs: object) -> tuple[object, lis
     if theirs == base:
         return ours, []
     if isinstance(base, dict) and isinstance(ours, dict) and isinstance(theirs, dict):
-        out, conf = {}, []
+        out: dict = {}
+        conf: list[str] = []
         for k in sorted(set(base) | set(ours) | set(theirs)):
             miss = object()
             b, o, t = base.get(k, miss), ours.get(k, miss), theirs.get(k, miss)
@@ -250,6 +251,7 @@ class Merger:
 
         for eid in sorted(set(nb) | set(no) | set(nt)):
             b, o, t = nb.get(eid), no.get(eid), nt.get(eid)
+            pick: str | None = None
             some = o or t or b
             et = etype(some)  # type: ignore[arg-type]
             if et == "run":

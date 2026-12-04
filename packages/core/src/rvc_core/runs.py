@@ -180,7 +180,7 @@ def finalize_run(repo: Repository, buf: RunBuffer, *, status: str, exit_code: in
     out_paths = sorted(set((outputs or []) + [repo.rel(e["path"]) for e in declared if (repo.worktree / repo.rel(e["path"])).exists()]))
     if track_outputs and out_paths:
         repo.add(out_paths, allow_large=False, force=True)
-    out_items = []
+    out_items: list[dict[str, Any]] = []
     for rel in out_paths:
         ie = repo.index.get(rel)
         if ie and ie.blob:
@@ -189,7 +189,7 @@ def finalize_run(repo: Repository, buf: RunBuffer, *, status: str, exit_code: in
             p = repo.worktree / rel
             out_items.append({"path": rel, "blob": None, "size": p.stat().st_size if p.exists() else None,
                               "note": "not stored (above large_file_threshold)"})
-    in_items = []
+    in_items: list[dict[str, Any]] = []
     for rel in sorted(set(inputs or [])):
         ie = repo.index.get(rel)
         in_items.append({"path": rel, "blob": ie.blob if ie else None, "tracked": bool(ie)})
@@ -388,7 +388,7 @@ def execute_run(repo: Repository, argv: list[str], *, name: str, outputs: list[s
     py = None
     if os.path.basename(argv[0]).startswith("python"):
         py = shutil.which(argv[0]) or argv[0]
-    capture = {
+    capture: dict[str, Any] = {
         "git": envcapture.capture_git(repo.worktree), "env": envcapture.capture_env(),
         "hardware": envcapture.capture_hardware(), "gpu": envcapture.capture_gpu(),
         "lockfiles": envcapture.capture_lockfiles(Path(os.getcwd()), repo.worktree),
@@ -409,7 +409,7 @@ def execute_run(repo: Repository, argv: list[str], *, name: str, outputs: list[s
 
 def recover_orphans(repo: Repository) -> list[str]:
     """Finalize buffers whose process died without finalizing (status → interrupted)."""
-    done = []
+    done: list[str] = []
     d = repo.dir / "runs"
     if not d.exists():
         return done

@@ -14,7 +14,7 @@ class RvcError(Exception):
         self.details = details or {}
 
     def to_dict(self) -> dict:
-        d = {"error": self.code, "message": self.message}
+        d: dict = {"error": self.code, "message": self.message}
         if self.hint:
             d["hint"] = self.hint
         if self.details:

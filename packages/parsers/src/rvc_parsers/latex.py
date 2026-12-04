@@ -21,6 +21,7 @@ import posixpath
 import re
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
+from typing import Any
 
 SECTION_LEVELS = {"part": 0, "chapter": 1, "section": 2, "subsection": 3, "subsubsection": 4, "paragraph": 5}
 REF_CMDS = {"ref", "eqref", "autoref", "cref", "Cref", "pageref", "nameref", "vref", "Autoref"}
@@ -208,7 +209,7 @@ class LatexParser:
                            "maketitle", "item", "footnote", "url", "href", "hline", "toprule", "midrule", "bottomrule",
                            "cline", "cmidrule", "multicolumn", "appendix", "tableofcontents", "date", "and",
                            "today", "LaTeX", "TeX", "ldots", "dots", "cdot", "times", "pm", "textasciitilde",
-                           "newpage", "clearpage", "linewidth", "textwidth", "columnwidth", "label", "DeclareMathOperator",
+                           "newpage", "clearpage", "linewidth", "textwidth", "columnwidth", "DeclareMathOperator",
                            "IfFileExists", "makeatletter", "makeatother", "frac", "left", "right", "quad", "qquad",
                            "bibitem", "small", "normalsize", "resizebox", "scalebox", "subcaption", "phantom"})
 
@@ -295,7 +296,8 @@ class LatexParser:
     def _opt(self, toks: list[Tok], i: int, end: int) -> tuple[str | None, int]:
         j = self._skip_ws(toks, i, end)
         if j < end and toks[j].kind == "text" and toks[j].value.lstrip().startswith("["):
-            buf, depth, k = [], 0, j
+            buf: list[str] = []
+            depth, k = 0, j
             while k < end:
                 t = toks[k]
                 if t.kind == "text":
@@ -610,7 +612,7 @@ class LatexParser:
             elif name == "begin":
                 arg, j = self._arg(toks, i + 1, end)
                 env = self.plain(arg)
-                entry = {"name": env, "line": f.line(t.pos), "start": j, "label": None, "caption": "",
+                entry: dict[str, Any] = {"name": env, "line": f.line(t.pos), "start": j, "label": None, "caption": "",
                          "graphics": [], "tab_start": None}
                 if env in TABULAR_ENVS:
                     # skip column spec (and width for tabular*/tabularx)
@@ -652,9 +654,9 @@ class LatexParser:
                                           _numbers_in_rows(rows, entry.get("tab_line", entry["line"])),
                                           self._cur.number if self._cur else None))
                 if env in MATH_ENVS:
-                    body = f.src[toks[entry["start"]].pos if entry["start"] < end else t.pos : t.pos]
+                    eq_src = f.src[toks[entry["start"]].pos if entry["start"] < end else t.pos : t.pos]
                     d.equations.append({"env": env, "label": entry.get("label"), "file": f.path,
-                                        "line": entry["line"], "tex": body.strip()[:2000]})
+                                        "line": entry["line"], "tex": eq_src.strip()[:2000]})
                 if env == "abstract":
                     text, sents = self._flush_buffer()
                     d.abstract = re.sub(r"\s+", " ", text).strip()

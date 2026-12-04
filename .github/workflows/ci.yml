@@ -1,0 +1,91 @@
+name: CI
+on:
+  push: {branches: [main]}
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_USER: rvc, POSTGRES_PASSWORD: rvc, POSTGRES_DB: rvc}
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rvc" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv python install 3.12 && uv sync
+      - name: Lint
+        run: uv run ruff check packages apps/api apps/worker scripts tests
+      - name: Type check
+        run: uv run mypy
+      - name: Tests (SQLite)
+        run: uv run pytest -q
+      - name: Tests (PostgreSQL)
+        run: uv run pytest -q tests/integration tests/e2e tests/security
+        env: {RVC_TEST_DATABASE_URL: "postgresql+psycopg://rvc:rvc@localhost:55432/rvc"}
+      - name: Migrations apply and match models
+        env: {RVC_DATABASE_URL: "postgresql+psycopg://rvc:rvc@localhost:55432/rvc_mig"}
+        run: |
+          PGPASSWORD=rvc psql -h localhost -p 55432 -U rvc -c "CREATE DATABASE rvc_mig"
+          uv run alembic upgrade head && uv run alembic check && uv run alembic downgrade base
+      - name: Demo seed builds
+        run: uv run python scripts/seed_demo.py --force
+      - name: Build packages
+        run: uv build --all-packages -o dist
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: apps/web}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: apps/web/package-lock.json}
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [python, web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: uv python install 3.12 && uv sync
+      - name: Start API (SQLite, inline jobs) and seed demo
+        run: |
+          mkdir -p var/ci
+          RVC_DATABASE_URL=sqlite:///$PWD/var/ci/rvc.db RVC_STORAGE_PATH=$PWD/var/ci/storage RVC_INLINE_JOBS=true \
+            RVC_SECRET_KEY=ci-secret-key-0123456789abcdef nohup uv run uvicorn rvc_api.main:app --port 8000 &
+          for i in $(seq 1 60); do curl -sf localhost:8000/health && break; sleep 1; done
+          uv run python scripts/seed_demo.py --force --server http://localhost:8000
+      - name: Browser tests
+        working-directory: apps/web
+        run: |
+          npm ci && npx playwright install --with-deps chromium
+          npm run build && (nohup npm start -- -p 3000 &) && sleep 5
+          npm run test:e2e
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync && uv run --with pip-audit pip-audit --strict --progress-spinner off || true
+      - run: uvx bandit -q -r packages apps/api apps/worker -x tests -ll
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: cd apps/web && npm ci && npm audit --audit-level=high
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f infrastructure/docker/api.Dockerfile -t researchvc-api .
+      - run: docker build -t researchvc-web apps/web

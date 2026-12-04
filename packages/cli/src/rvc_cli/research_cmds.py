@@ -12,7 +12,12 @@ import typer
 from rich.table import Table
 
 from rvc_core import research as R
-from rvc_core.datasets import diff_dataset_versions, register_dataset, register_external_dataset, split_overlap
+from rvc_core.datasets import (
+    diff_dataset_versions,
+    register_dataset,
+    register_external_dataset,
+    split_overlap,
+)
 from rvc_core.errors import ObjectNotFound, ValidationError
 from rvc_core.releases import (
     RELEASE_KINDS,

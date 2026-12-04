@@ -138,7 +138,7 @@ def list_commits(rev: str | None = None, limit: int = Query(50, le=500), cursor:
     for name, t in ctx.refs().items():
         try:
             refs.setdefault(lr.peel_to_commit(t), []).append(name)
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001,S112 — refs to non-commit objects are skipped
             continue
     for it in items:
         it["refs"] = refs.get(it["oid"], [])
@@ -291,6 +291,7 @@ def neighborhood(entity: str, depth: int = Query(1, ge=1, le=4), rev: str | None
 
 
 def _sql_neighborhood(db: Session, repo_id: str, snap: str, entity: str, depth: int, direction: str) -> set[str]:
+    # Only module constants (edge-type names) are interpolated below; all user input is bound as parameters.
     fwd = ",".join(f"'{t}'" for t in sorted(FORWARD_DEP))
     rev = ",".join(f"'{t}'" for t in sorted(REVERSE_DEP))
     deps_sql = f"""

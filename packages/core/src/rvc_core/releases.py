@@ -167,7 +167,7 @@ def create_release(repo: Repository, name: str, *, kind: str = "submission", rev
 
 def list_releases(repo: Repository) -> list[dict]:
     out = []
-    for ref, oid in repo.refs.list("refs/releases/"):
+    for _ref, oid in repo.refs.list("refs/releases/"):
         p = repo.get(oid, "release")
         out.append({"name": p["name"], "kind": p["kind"], "commit": p["commit"], "id": oid,
                     "created_at": p["created_at"], "runs": len(p["runs"]), "datasets": len(p["datasets"])})

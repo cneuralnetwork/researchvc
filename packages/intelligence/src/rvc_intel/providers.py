@@ -47,7 +47,7 @@ REFUSAL_FALLBACK_MODELS = {"claude-opus-5", "claude-fable-5-1"}
 @dataclass
 class Completion:
     text: str
-    data: Any | None
+    data: Any
     model: str
     input_tokens: int = 0
     output_tokens: int = 0

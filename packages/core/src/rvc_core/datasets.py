@@ -70,7 +70,7 @@ def _coerce_csv(v: str) -> Any:
         return v
 
 
-def iter_records(stream: io.BufferedIOBase, fmt: str) -> Iterator[dict]:
+def iter_records(stream: Any, fmt: str) -> Iterator[dict]:
     if fmt in ("csv", "tsv"):
         text = io.TextIOWrapper(stream, encoding="utf-8", errors="replace", newline="")
         reader = csv.DictReader(text, delimiter="\t" if fmt == "tsv" else ",")
@@ -236,7 +236,7 @@ def register_dataset(repo: Repository, paths: list[str], *, name: str, key: str 
         "description": description, "kind": "local", "files": files, "splits": dict(sorted(split_counts.items())),
         "source": source, "license": license, "record_index_blob": index_blob, **profile,
     }
-    if prev and {k: v for k, v in prev["data"].items() if k not in ("version_number", "version_label")} == \
+    if eid and prev and {k: v for k, v in prev["data"].items() if k not in ("version_number", "version_label")} == \
             {k: v for k, v in data.items() if k not in ("version_number", "version_label")}:
         return eid, repo.index.entity_version(eid)  # type: ignore[return-value]
     eid2, vid = repo.stage_entity("dataset", data, entity_id=eid, slug=None if eid else name)

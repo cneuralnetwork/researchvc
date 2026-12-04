@@ -38,9 +38,13 @@ select = ["E", "F", "W", "I", "B", "UP", "S"]
 ignore = ["S101", "S603", "S607", "E501", "B008", "S311"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S", "B"]
+# graph CTEs interpolate only module constants (edge-type names); user input is always bound
+"apps/api/src/rvc_api/routers/research.py" = ["S608"]
 
 [tool.mypy]
 python_version = "3.11"
 ignore_missing_imports = true
 check_untyped_defs = true
-packages = ["rvc_core"]
+files = ["packages/core/src/rvc_core", "packages/parsers/src/rvc_parsers", "packages/intelligence/src/rvc_intel", "packages/sdk/src/researchvc"]
+[tool.ruff.lint.isort]
+known-first-party = ["rvc_core", "rvc_parsers", "rvc_intel", "rvc_integrations", "rvc_cli", "researchvc", "rvc_api", "rvc_worker"]

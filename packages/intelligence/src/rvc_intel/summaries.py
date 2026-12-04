@@ -75,8 +75,7 @@ def deterministic_message(f: dict) -> dict:
         subject = f"Update {nfiles} file(s)"
     else:
         subject = "Update research state"
-    seen = set()
-    uniq = [b for b in bullets if not (b in seen or seen.add(b))]
+    uniq = list(dict.fromkeys(bullets))
     return {"subject": subject[:72], "facts": uniq, "interpretation": [], "generator": "deterministic"}
 
 

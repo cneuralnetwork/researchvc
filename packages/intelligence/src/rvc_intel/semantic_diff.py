@@ -27,7 +27,7 @@ def _run_key(n) -> str:
 
 
 def _group_stats(nodes) -> dict:
-    out: dict[str, dict] = {}
+    out: dict[str, list[float]] = {}
     for n in nodes:
         for m, v in (n.data.get("metrics") or {}).items():
             val = v.get("last")
@@ -156,11 +156,11 @@ def semantic_diff(repo: Repository, a: str | None, b: str | None) -> dict[str, A
     # manuscripts
     ms = []
     for k, n in by_type(gb, "manuscript").items():
-        root = n.data.get("root")
+        root = str(n.data.get("root"))
         try:
             db = B.parse_manuscript(root, n.data.get("format"))
             old = ga.nodes.get(k)
-            da = A.parse_manuscript(old.data.get("root"), old.data.get("format")) if old else None
+            da = A.parse_manuscript(str(old.data.get("root")), old.data.get("format")) if old else None
         except Exception as e:  # noqa: BLE001
             ms.append({"manuscript": k, "error": str(e)})
             continue

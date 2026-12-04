@@ -2,7 +2,6 @@ import hashlib
 import hmac
 import json
 import os
-import sys
 
 import pytest
 
@@ -20,7 +19,8 @@ def server(tmp_path, monkeypatch):
     monkeypatch.setenv("RVC_AUTH_RATE_LIMIT_PER_MINUTE", "1000")
     monkeypatch.setenv("RVC_JWT_SECRET", "jwt-secret-for-tests")
     monkeypatch.setenv("RVC_AUTH_MODE", "both")
-    from rvc_api import config, db as dbm, security
+    from rvc_api import config, security
+    from rvc_api import db as dbm
 
     config.get_settings.cache_clear()
     dbm.reset_engine()

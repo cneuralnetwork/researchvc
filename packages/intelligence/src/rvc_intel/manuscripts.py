@@ -86,7 +86,7 @@ def diff_documents(a: LatexDocument, b: LatexDocument) -> dict:
 
     sa = {key(s): s for s in a.sections}
     sb = {key(s): s for s in b.sections}
-    sections = {"added": [], "removed": [], "modified": [], "renamed": []}
+    sections: dict[str, list[dict]] = {"added": [], "removed": [], "modified": [], "renamed": []}
     for k in sb:
         if k not in sa:
             sections["added"].append({"title": sb[k].title, "number": sb[k].number, "file": sb[k].file,
@@ -94,7 +94,7 @@ def diff_documents(a: LatexDocument, b: LatexDocument) -> dict:
     for k in sa:
         if k not in sb:
             sections["removed"].append({"title": sa[k].title, "number": sa[k].number})
-    sentence_changes = []
+    sentence_changes: list[dict] = []
     numeric_changes = []
     for k in sa:
         if k not in sb:
@@ -131,21 +131,21 @@ def diff_documents(a: LatexDocument, b: LatexDocument) -> dict:
     cb = {k for c in b.citations for k in c["keys"]}
     fa = {(f.kind, f.label or f.caption): f for f in a.floats}
     fb = {(f.kind, f.label or f.caption): f for f in b.floats}
-    floats = {"added": [{"kind": k[0], "label": k[1]} for k in fb if k not in fa],
+    floats: dict[str, list[dict]] = {"added": [{"kind": k[0], "label": k[1]} for k in fb if k not in fa],
               "removed": [{"kind": k[0], "label": k[1]} for k in fa if k not in fb], "modified": []}
     for k in fa:
         if k in fb:
-            x, y = fa[k], fb[k]
-            if x.caption != y.caption or x.rows != y.rows or x.graphics != y.graphics:
-                cells = []
-                xm = {(n["row_label"], n["col_label"]): n["value"] for n in x.numbers}
-                for n in y.numbers:
-                    ov = xm.get((n["row_label"], n["col_label"]))
-                    if ov is not None and ov != n["value"]:
-                        cells.append({"row": n["row_label"], "col": n["col_label"], "old": ov, "new": n["value"],
-                                      "delta": round(n["value"] - ov, 6)})
-                floats["modified"].append({"kind": k[0], "label": k[1], "caption_changed": x.caption != y.caption,
-                                           "cell_changes": cells, "graphics_changed": x.graphics != y.graphics})
+            fx, fy = fa[k], fb[k]
+            if fx.caption != fy.caption or fx.rows != fy.rows or fx.graphics != fy.graphics:
+                cells: list[dict] = []
+                cell_map = {(c["row_label"], c["col_label"]): c["value"] for c in fx.numbers}
+                for num in fy.numbers:
+                    ov = cell_map.get((num["row_label"], num["col_label"]))
+                    if ov is not None and ov != num["value"]:
+                        cells.append({"row": num["row_label"], "col": num["col_label"], "old": ov,
+                                      "new": num["value"], "delta": round(num["value"] - ov, 6)})
+                floats["modified"].append({"kind": k[0], "label": k[1], "caption_changed": fx.caption != fy.caption,
+                                           "cell_changes": cells, "graphics_changed": fx.graphics != fy.graphics})
                 numeric_changes.extend({"table": k[1], **c} for c in cells)
     return {
         "title": {"old": a.title, "new": b.title} if a.title != b.title else None,

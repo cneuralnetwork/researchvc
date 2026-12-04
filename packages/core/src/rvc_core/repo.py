@@ -719,7 +719,8 @@ class Repository:
         if not force:
             others = [v for n, v in self.branches() if n != name]
             others += [v for _, v in self.refs.list("refs/tags/")]
-            if not any(self._peel_quiet(o) and self.is_ancestor(cur, self._peel_quiet(o)) for o in others):
+            peeled = [p for p in (self._peel_quiet(o) for o in others) if p]
+            if not any(self.is_ancestor(cur, p) for p in peeled):
                 raise ValidationError(f"branch {name!r} has commits not reachable from any other branch or tag",
                                       hint="use --force to delete anyway (commits stay recoverable via reflog until gc)")
         self.refs.update(full, None, expected_old=cur, msg="branch: deleted")
@@ -807,6 +808,7 @@ class Repository:
                     s = ap.stat()
                     need = not (s.st_size == e.size and (s.st_mtime_ns == cur.mtime_ns or hash_file(ap) == e.blob))
                 if need:
+                    assert e.blob is not None
                     if not self.store.has(e.blob):
                         report["missing"].append(path)
                         continue

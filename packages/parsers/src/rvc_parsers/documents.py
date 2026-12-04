@@ -172,7 +172,7 @@ def diff_notebooks(a: dict, b: dict) -> dict:
         if tag != "equal":
             ops.append({"op": tag, "old_cells": list(range(i1, i2)), "new_cells": list(range(j1, j2))})
     changed_outputs = []
-    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+    for tag, i1, i2, j1, _j2 in sm.get_opcodes():
         if tag == "equal":
             for k in range(i2 - i1):
                 if a["cells"][i1 + k]["outputs"] != b["cells"][j1 + k]["outputs"]:

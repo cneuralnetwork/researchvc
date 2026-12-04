@@ -76,7 +76,7 @@ class ManifestEntry:
     def to_dict(self) -> dict:
         if self.kind == "file":
             return {"path": self.path, "kind": "file", "blob": self.blob, "size": self.size, "mode": self.mode}
-        d = {"path": self.path, "kind": "external", "uri": self.uri, "digest": self.digest}
+        d: dict[str, Any] = {"path": self.path, "kind": "external", "uri": self.uri, "digest": self.digest}
         if self.size is not None:
             d["size"] = self.size
         return d

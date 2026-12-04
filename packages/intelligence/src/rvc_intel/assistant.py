@@ -16,6 +16,7 @@ import math
 import re
 from collections import Counter
 from dataclasses import dataclass
+from typing import Any
 
 from rvc_core.repo import Repository
 
@@ -71,7 +72,7 @@ def build_corpus(repo: Repository, st: ResearchState, max_commits: int = 500) ->
     for m in st.manuscripts():
         try:
             doc = st.parse_manuscript(m.data["root"], m.data.get("format"))
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001,S112 — an unparseable manuscript is skipped for retrieval
             continue
         for s in doc.sentences:
             docs.append(Doc(f"{s['file']}:{s['line']}", "manuscript", f"{s.get('section_title') or ''}"[:80],
@@ -91,7 +92,7 @@ class Retriever:
             df.update(t.keys())
         n = len(docs)
         self.idf = {k: math.log(1 + (n - v + 0.5) / (v + 0.5)) for k, v in df.items()}
-        self._emb = None
+        self._emb: list[list[float]] | None = None
 
     def bm25(self, q: str) -> list[float]:
         qt = toks(q)
@@ -192,7 +193,7 @@ def ask(repo: Repository, question: str, rev: str | None = "HEAD", gw: ModelGate
                     seen.add(nid)
                     sources.append(Doc(nid, n.type, n.title, entity_text(n), {"entity": nid, "via": e.type}))
     sources = sources[: k + 4]
-    numbered = [{"sid": f"S{i + 1}", "id": d.id, "kind": d.kind, "title": d.title, "snippet": d.text[:400],
+    numbered: list[dict[str, Any]] = [{"sid": f"S{i + 1}", "id": d.id, "kind": d.kind, "title": d.title, "snippet": d.text[:400],
                  "ref": d.ref} for i, d in enumerate(sources)]
     result = {"question": question, "state": st.label, "sources": numbered, "structured_facts": facts}
     if not numbered:

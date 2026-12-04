@@ -23,7 +23,16 @@ from sqlalchemy.orm import Session
 from .config import get_settings
 from .db import get_db, utcnow
 from .errors import ApiError
-from .models import ROLES, ApiToken, OrgMembership, Project, ProjectMembership, SecurityLog, SessionToken, User
+from .models import (
+    ROLES,
+    ApiToken,
+    OrgMembership,
+    Project,
+    ProjectMembership,
+    SecurityLog,
+    SessionToken,
+    User,
+)
 
 _ph = PasswordHasher()
 SESSION_COOKIE = "rvc_session"
@@ -304,7 +313,7 @@ class RateLimiter:
                 if n == 1:
                     self._redis.expire(k, window + 1)
                 return n <= limit
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001,S110 — Redis outage degrades to the in-memory limiter
                 pass
         with self._lock:
             b, n = self._mem.get(key, (bucket, 0))

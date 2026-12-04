@@ -9,7 +9,15 @@ from pathlib import Path
 import httpx
 import pytest
 
-from rvc_integrations import MLflow, WandB, HuggingFace, GitHub, import_dvc, import_runs, verify_github_signature
+from rvc_integrations import (
+    GitHub,
+    HuggingFace,
+    MLflow,
+    WandB,
+    import_dvc,
+    import_runs,
+    verify_github_signature,
+)
 
 from ..conftest import write
 

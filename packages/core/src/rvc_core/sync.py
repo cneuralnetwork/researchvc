@@ -211,7 +211,7 @@ class RemoteClient:
         with self.http.stream("GET", f"{self.url}/objects/{oid}") as r:
             if r.status_code >= 400:
                 raise RemoteError(f"could not download {oid}: HTTP {r.status_code}")
-            oid2, _ = repo.store.put_stream(_IterReader(r.iter_bytes(1024 * 1024)), size_hint=None)
+            oid2, _ = repo.store.put_stream(_IterReader(r.iter_bytes(1024 * 1024)), size_hint=None)  # type: ignore[arg-type]
         if oid2 != oid:
             repo.store.delete(oid2)
             raise CorruptObject(f"downloaded object {oid} failed integrity check")
