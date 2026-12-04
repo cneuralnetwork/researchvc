@@ -220,6 +220,7 @@ class LatexParser:
         self._walk_file(root, 0)
         self._close_section(None)
         d = self.doc
+        d.sentences.extend(getattr(self, "_abstract_sents", []))
         for s in d.sections:
             d.sentences.extend({**x, "section": s.number, "section_title": s.title} for x in s.sentences)
         return d
@@ -655,8 +656,9 @@ class LatexParser:
                     d.equations.append({"env": env, "label": entry.get("label"), "file": f.path,
                                         "line": entry["line"], "tex": body.strip()[:2000]})
                 if env == "abstract":
-                    text, _ = self._flush_buffer()
+                    text, sents = self._flush_buffer()
                     d.abstract = re.sub(r"\s+", " ", text).strip()
+                    self._abstract_sents = [{**x, "section": "abstract", "section_title": "Abstract"} for x in sents]
                 del self._env[idx:]
                 i = j
             elif name == "title":

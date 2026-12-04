@@ -1,0 +1,24 @@
+\section{Results}\label{sec:results}
+\subsection{Main results}\label{sec:main}
+\method{} reaches {{RES_BN}}\% accuracy on Bengali, outperforming the baseline at {{BASE_BN}}\% (Table~\ref{tab:main}).
+On Hindi the difference is {{HI_NOTE}}.
+The improvement holds consistently across all languages.
+\begin{table}[t]
+\centering
+\caption{Exact-match accuracy on the synthetic MLQA-Indic test set ({{DATA_VER}}).}\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+Method & Bengali & Hindi & Malayalam \\
+\midrule
+Baseline & {{BASE_BN}} & {{BASE_HI}} & {{BASE_ML}} \\
+\method & {{RES_BN}} & {{RES_HI}} & {{RES_ML}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/accuracy.png}
+\caption{Accuracy by language.}\label{fig:accuracy}
+\end{figure}
+Figure~\ref{fig:accuracy} shows per-language accuracy.
+{{EXTRA}}
