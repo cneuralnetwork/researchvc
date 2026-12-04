@@ -185,14 +185,18 @@ class Graph:
         )
 
     def stale_edges(self) -> list[Edge]:
-        """Edges pinned to an entity version that is no longer the entity's current version."""
+        """Dependency edges pinned to a version of the *depended-upon* entity that is no
+        longer current (e.g. a run that USES dataset v1 after dataset v2 was registered, or a
+        claim SUPPORTED by an older version of a run/result)."""
         out = []
         for e in self.edges.values():
-            tgt = self.nodes.get(e.target)
-            src = self.nodes.get(e.source)
-            if (tgt and e.target_version and e.target_version != tgt.version_id) or (
-                src and e.source_version and e.source_version != src.version_id
-            ):
+            if e.type in FORWARD_DEP:
+                dep, pinned = self.nodes.get(e.target), e.target_version
+            elif e.type in REVERSE_DEP:
+                dep, pinned = self.nodes.get(e.source), e.source_version
+            else:
+                continue
+            if dep and pinned and pinned != dep.version_id:
                 out.append(e)
         return sorted(out, key=lambda e: e.key)
 
