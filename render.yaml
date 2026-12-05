@@ -8,7 +8,7 @@ services:
     plan: free
     dockerfilePath: ./infrastructure/docker/api.Dockerfile
     dockerContext: .
-    dockerCommand: sh -c "alembic upgrade head && rvc-api"
+    dockerCommand: /srv/start-api.sh
     healthCheckPath: /health
     autoDeploy: true
     envVars:

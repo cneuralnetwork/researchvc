@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /
 COPY --from=build /opt/venv /opt/venv
 COPY alembic.ini /srv/alembic.ini
 COPY infrastructure/migrations /srv/infrastructure/migrations
+COPY --chmod=755 infrastructure/docker/start-api.sh /srv/start-api.sh
 ENV PATH=/opt/venv/bin:$PATH PYTHONUNBUFFERED=1 RVC_ENV=production RVC_STORAGE_PATH=/data/storage
 WORKDIR /srv
 RUN mkdir -p /data/storage && chown -R rvc /data
