@@ -35,6 +35,10 @@ jobs:
         run: uv run python scripts/seed_demo.py --force
       - name: Build packages
         run: uv build --all-packages -o dist
+      - name: Docs are up to date and the site builds (strict)
+        run: |
+          uv run python scripts/gen_docs.py && git diff --exit-code docs/cli-reference.md docs/api/README.md
+          NO_MKDOCS_2_WARNING=1 uv run --with mkdocs-material mkdocs build -f apps/docs/mkdocs.yml
 
   web:
     runs-on: ubuntu-latest

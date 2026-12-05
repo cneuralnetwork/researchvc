@@ -1,6 +1,6 @@
-# REST API reference (v1)
+# REST API endpoints
 
-Generated from the live OpenAPI schema (`docs/api/openapi.json`; also served at `/api/v1/openapi.json`, interactive docs at `/api/v1/docs`).
+Generated from the server's OpenAPI schema (`scripts/gen_docs.py`). Browse it interactively in the [API explorer](explorer.md); a running server serves the live schema at `/api/v1/openapi.json`.
 
 | Method | Path | Summary | Tag |
 |---|---|---|---|
