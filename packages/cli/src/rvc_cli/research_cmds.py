@@ -491,7 +491,8 @@ def claim_add(text: str, category: str = typer.Option("other", "--category"),
                     if g.nodes[ev].type == "run" else (g.nodes[ev].data.get("values") or {}).get(metric)
                 if isinstance(mval, (int, float)):
                     ok, sc = _matches({"value": value, "decimals": dec or 0}, mval)
-                    scale = sc if ok else 1
+                    # no exact match: infer a percentage scale for 0–1 metrics quoted as percentages
+                    scale = sc if ok else (100 if abs(mval) <= 1 < abs(value) else 1)
         R.link_evidence(r, cid, ev, metric=metric, quoted_value=value, scale=scale or 1, decimals=dec)
     emit({"claim": cid}, lambda d: console.print(f"registered claim {cid}"))
 

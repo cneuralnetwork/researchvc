@@ -24,7 +24,6 @@ from rvc_core.store import ObjectStore
 
 from .config import get_settings
 
-
 _s3_client = None
 _s3_lock = threading.Lock()
 
