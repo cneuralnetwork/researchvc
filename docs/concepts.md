@@ -1,4 +1,10 @@
+---
+accent: ", in one page."
+---
 # Core concepts
+
+The handful of ideas everything else builds on: research states, entities and versions, typed relationships,
+claims and evidence, and the audit.
 
 ## Research state and commits
 A **commit** records a complete research state: the tracked files (a *manifest*), the research

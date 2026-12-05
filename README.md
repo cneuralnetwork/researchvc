@@ -59,7 +59,7 @@ Status, test results and known limitations: [PROGRESS.md](PROGRESS.md).
 ## Documentation
 Browse it as a website: `make docs-serve` → http://localhost:8001 (static build: `make docs`).
 
-[Quickstart](docs/quickstart.md) · [CLI reference](docs/cli-reference.md) · [SDK](docs/sdk.md) ·
+[Quickstart](docs/quickstart.md) · [CLI reference](docs/reference/cli/index.md) · [SDK](docs/sdk.md) ·
 [REST API](docs/api/README.md) · [Object model](docs/protocol/object-model.md) ·
 [Repository format](docs/protocol/repository-format.md) · [Sync protocol](docs/protocol/sync.md) ·
 [Research graph](docs/protocol/graph.md) · [Branch & merge](docs/protocol/branch-merge.md) ·

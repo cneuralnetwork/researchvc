@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <span>{{ config.site_name }} · {{ config.copyright or "" }}</span>
+    <nav aria-label="Footer">
+      <a href="{{ 'security/'|url }}">Security</a><a href="{{ 'ai-privacy/'|url }}">AI privacy</a><a href="{{ 'troubleshooting/'|url }}">Troubleshooting</a>{% if config.extra.site_url_public %}<a href="{{ config.extra.site_url_public }}">{{ config.site_name }} site ↗</a>{% endif %}
+    </nav>
+  </div>
+</footer>

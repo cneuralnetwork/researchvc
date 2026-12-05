@@ -27,6 +27,7 @@ def remote_default(ctx: typer.Context):
 @remote_app.command("add")
 @handle
 def remote_add(name: str, url: str):
+    """Add a remote server to sync with."""
     r = repo()
     if name in (r.config.get("remote") or {}):
         raise ValidationError(f"remote {name} already exists")
@@ -40,6 +41,7 @@ def remote_add(name: str, url: str):
 @remote_app.command("remove")
 @handle
 def remote_remove(name: str):
+    """Remove a remote and its remote-tracking branches."""
     r = repo()
     if name not in (r.config.get("remote") or {}):
         raise ValidationError(f"no remote {name}")
@@ -84,6 +86,7 @@ def push(remote: str = typer.Argument("origin"), branch: list[str] = typer.Argum
 @app.command()
 @handle
 def fetch(remote: str = typer.Argument("origin")):
+    """Download new objects and update remote-tracking branches."""
     res = sync.fetch(repo(), remote)
     emit(res, lambda d: console.print(f"received {d['objects_received']} object(s); updated "
                                       f"{', '.join(d['updated_refs']) or 'nothing'}"))
@@ -92,6 +95,7 @@ def fetch(remote: str = typer.Argument("origin")):
 @app.command()
 @handle
 def pull(remote: str = typer.Argument("origin"), branch: str = typer.Argument(None)):
+    """Fetch from a remote and merge its branch into the current one."""
     res = sync.pull(repo(), remote, branch)
     m = res["merge"]
     emit(res, lambda d: console.print(f"fetched {d['fetch']['objects_received']} object(s); merge: "

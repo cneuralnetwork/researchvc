@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<main id="main" class="wrap"><div class="section" style="align-items:flex-start">
+  <div class="kicker">[ 404 ] NOT FOUND</div>
+  <h1 class="h2-big">This page isn’t in <span class="serif">the history.</span></h1>
+  <p style="color:var(--body);margin:0">It may have moved. Try search, or start from the docs home.</p>
+  <div class="chips"><a class="chip" href="{{ nav.homepage.url|url }}">Docs home</a><button type="button" class="chip" data-open-search>Search docs</button></div>
+</div></main>
+{% endblock %}

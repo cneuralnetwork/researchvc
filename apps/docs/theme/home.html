@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block banner %}
+<div class="banner"><span class="dot">●</span>&nbsp; Early software. Each page says what is implemented, tested and missing. <a href="#status">Read the status →</a></div>
+{% endblock %}
+{% block body %}
+<main id="main">
+<section class="band dots">
+  <div class="wrap hero">
+    <div class="hero-chip"><span>Documentation</span>{% if config.extra.git.sha %}<span class="sha">{{ config.extra.git.branch }} · {{ config.extra.git.sha }}</span>{% endif %}</div>
+    <h1>Learn to version <span class="serif">the research,</span><br><span class="dim">not just the files.</span></h1>
+    <p class="lead">Guides, references and specifications for the <code class="mono">rvc</code> CLI, the Python SDK and the self-hosted server.</p>
+    <button type="button" class="hero-search" data-open-search>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span class="grow">Search commands, concepts, specs…</span><span class="k" data-kbd>⌘K</span>
+    </button>
+    <div class="install"><span class="prompt" aria-hidden="true">$</span><code>uv sync &amp;&amp; rvc init</code><button type="button" class="copy-btn" data-copy="uv sync &amp;&amp; rvc init" aria-label="Copy install command">copy</button></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap section">
+    <div class="section-head">
+      <div><div class="kicker">[ 01 ] START HERE</div><h2 class="h2-big">Three pages, <span class="serif">then you’re productive.</span></h2></div>
+      <p>Local only to begin with: no server, no AI. Python 3.11+ and uv.</p>
+    </div>
+    <div class="start-cards">
+      <a class="start-card lime" href="{{ 'quickstart/'|url }}">
+        <div class="meta"><span>rvc init → rvc audit</span><span>~5 min</span></div>
+        <div class="mini-term"><div><span class="p">$</span> rvc run --name baseline …</div><div><span class="p">$</span> rvc claim add … --value 71.2</div><div><span class="e">error</span> stale metric · paper says 71.2</div></div>
+        <div><h3>Quickstart</h3><p>Make a repository, record a run, bind a claim, and watch the audit catch the mismatch.</p></div>
+        <span class="go">Start the quickstart →</span>
+      </a>
+      <a class="start-card" href="{{ 'concepts/'|url }}">
+        <div class="meta"><span>entities · edges · claims</span></div>
+        <div class="mini-term"><div><span class="w">run</span> USES <span class="w">dataset</span> v2</div><div><span class="w">result</span> PRODUCED_BY <span class="w">run</span></div><div><span class="w">run</span> SUPPORTS <span class="w">claim</span></div></div>
+        <div><h3>Core concepts</h3><p>Commits, entities and versions, typed edges, and why a claim is an assertion, never a fact.</p></div>
+        <span class="go">Read the concepts →</span>
+      </a>
+      <a class="start-card" href="{{ 'reference/cli/'|url }}">
+        <div class="meta"><span>every command · --json · exit codes</span></div>
+        <div class="mini-term"><div><span class="w">rvc claim add</span> [OPTIONS] TEXT</div><div><span class="w">rvc graph impact</span> ENTITY</div><div><span class="w">rvc release create</span> NAME</div></div>
+        <div><h3>CLI reference</h3><p>Generated from the CLI definition, with stable error codes for scripting.</p></div>
+        <span class="go">Open the reference →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="browse">
+  <div class="wrap section">
+    <div class="section-head"><div><div class="kicker">[ 02 ] BROWSE</div><h2 class="h2-big">Everything else, <span class="serif">by what you’re doing.</span></h2></div></div>
+    <div class="browse">
+      {%- set n = namespace(i=0) %}
+      {%- for item in nav %}{% if item.children and item.title != "Get started" %}{% set n.i = n.i + 1 %}
+      <div>
+        <div class="num">{{ '%02d' % n.i }}</div>
+        <h3>{{ item.title }}</h3>
+        {%- for c in item.children %}{% if not c.children %}
+        <a href="{{ c.url|url }}"><span>{{ c.title }}</span><span>→</span></a>
+        {%- else %}
+        <a href="{{ c.children[0].url|url }}"><span>{{ c.title }}</span><span>→</span></a>
+        {%- endif %}{% endfor %}
+      </div>
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band grid-bg">
+  <div class="wrap section">
+    <div class="section-head">
+      <div><div class="kicker">[ 03 ] HOW IT FITS</div><h2 class="h2-big">Works alone. <span class="serif">The server is optional.</span></h2></div>
+      <p>The server adds sync, collaboration, a web workspace and background audits. Self-hosting needs no paid services.</p>
+    </div>
+    <div class="flow">
+      <a class="flow-card" href="{{ 'sdk/'|url }}"><span class="lab">YOU</span><span class="t">CLI · Python SDK</span><span class="l">guides/sdk →</span></a>
+      <div class="flow-sep" aria-hidden="true">→</div>
+      <a class="flow-card lime" href="{{ 'protocol/repository-format/'|url }}"><span class="lab">LOCAL · OFFLINE</span><span class="t">.rvc repository</span><span class="l">specs/repository-format →</span></a>
+      <div class="flow-sep" aria-hidden="true">push ⇄ pull</div>
+      <a class="flow-card" href="{{ 'deployment/'|url }}"><span class="lab">SELF-HOSTED</span><span class="t">API + worker</span><span class="l">guides/deployment →</span></a>
+      <div class="flow-sep" aria-hidden="true">→</div>
+      <a class="flow-card" href="{{ 'api/'|url }}"><span class="lab">TEAM</span><span class="t">Web workspace</span><span class="l">reference/rest-api →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap" style="padding-top:72px;padding-bottom:72px">
+    <div class="status-box"><span><b>STATUS</b><span style="color:var(--ink)">early software</span></span><span class="msg">What works, what’s tested and what’s missing: PROGRESS.md in the repository · demo data is synthetic</span></div>
+  </div>
+</section>
+</main>
+{% endblock %}

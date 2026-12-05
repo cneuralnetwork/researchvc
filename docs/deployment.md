@@ -6,7 +6,7 @@
 | API | `infrastructure/docker/api.Dockerfile` → `rvc-api` | stateless (+ local object cache volume) |
 | Worker | same image → `rvc-worker` | stateless |
 | Migrations | same image → `alembic upgrade head` (run before each release) | — |
-| Web | `apps/web/Dockerfile` (build arg `RVC_API_URL`) | stateless |
+| Web | `apps/web/Dockerfile` (build args `RVC_API_URL`; optional `NEXT_PUBLIC_RVC_DOCS_URL`, `NEXT_PUBLIC_RVC_REPO_URL` for the landing page's docs/source links) | stateless |
 | PostgreSQL 16 + pgvector | authoritative metadata | **back up** |
 | S3-compatible storage | object bytes (authoritative with `RVC_STORAGE_BACKEND=s3`) | **back up** |
 | Redis | rate limiting only | disposable |

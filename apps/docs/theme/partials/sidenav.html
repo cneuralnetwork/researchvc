@@ -1,0 +1,15 @@
+<nav aria-label="Docs" class="sidenav">
+{%- for item in nav %}{% if item.children %}
+  <div class="group">
+    <p class="group-label">{{ item.title }}</p>
+    {%- for c in item.children %}
+      {%- if c.children %}
+      <p class="group-label" style="margin-top:10px">{{ c.title }}</p>
+      <div class="sub">{% for cc in c.children %}<a href="{{ cc.url|url }}"{% if cc.active %} aria-current="page"{% endif %}>{{ cc.title }}</a>{% endfor %}</div>
+      {%- else %}
+      <a href="{{ c.url|url }}"{% if c.active or (c.url == 'reference/cli/' and page and page.url.startswith('reference/cli/')) %} aria-current="page"{% endif %}>{{ c.title }}</a>
+      {%- endif %}
+    {%- endfor %}
+  </div>
+{%- endif %}{% endfor %}
+</nav>

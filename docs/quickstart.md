@@ -1,4 +1,11 @@
+---
+accent: ", in five commands."
+badges: ["✓ verified end to end", "python ≥ 3.11 · uv", "~5 min"]
+---
 # Quickstart
+
+Make a research repository, record a run, bind a number in your paper to it, and watch the audit catch
+the mismatch. Local only: no server, no AI.
 
 ## Install (local, no server, no AI)
 Requires Python ≥ 3.11 and [uv](https://docs.astral.sh/uv/).

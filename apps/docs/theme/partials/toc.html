@@ -1,0 +1,8 @@
+{%- set items = [] -%}
+{%- for t in page.toc -%}{%- if t.level == 1 -%}{%- for c in t.children -%}{%- set _ = items.append(c) -%}{%- endfor -%}{%- else -%}{%- set _ = items.append(t) -%}{%- endif -%}{%- endfor -%}
+{%- if items %}
+<p class="toc-label">ON THIS PAGE</p>
+{%- for t in items %}
+<a href="{{ t.url }}" data-toc="{{ t.id }}"><span class="n">{% if numbered %}{{ '%02d' % loop.index }}{% else %}·{% endif %}</span>{{ t.title }}</a>
+{%- endfor %}
+{%- endif %}

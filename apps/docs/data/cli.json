@@ -1,0 +1,507 @@
+[
+ {
+  "name": "add",
+  "slug": "add",
+  "depth": 1
+ },
+ {
+  "name": "artifact",
+  "slug": "artifact",
+  "depth": 1
+ },
+ {
+  "name": "artifact add",
+  "slug": "artifact-add",
+  "depth": 2
+ },
+ {
+  "name": "artifact add-external",
+  "slug": "artifact-add-external",
+  "depth": 2
+ },
+ {
+  "name": "artifact link",
+  "slug": "artifact-link",
+  "depth": 2
+ },
+ {
+  "name": "artifact list",
+  "slug": "artifact-list",
+  "depth": 2
+ },
+ {
+  "name": "ask",
+  "slug": "ask",
+  "depth": 1
+ },
+ {
+  "name": "audit",
+  "slug": "audit",
+  "depth": 1
+ },
+ {
+  "name": "branch",
+  "slug": "branch",
+  "depth": 1
+ },
+ {
+  "name": "branch compare",
+  "slug": "branch-compare",
+  "depth": 2
+ },
+ {
+  "name": "branch create",
+  "slug": "branch-create",
+  "depth": 2
+ },
+ {
+  "name": "branch delete",
+  "slug": "branch-delete",
+  "depth": 2
+ },
+ {
+  "name": "branch list",
+  "slug": "branch-list",
+  "depth": 2
+ },
+ {
+  "name": "branch rename",
+  "slug": "branch-rename",
+  "depth": 2
+ },
+ {
+  "name": "checkout",
+  "slug": "checkout",
+  "depth": 1
+ },
+ {
+  "name": "claim",
+  "slug": "claim",
+  "depth": 1
+ },
+ {
+  "name": "claim add",
+  "slug": "claim-add",
+  "depth": 2
+ },
+ {
+  "name": "claim extract",
+  "slug": "claim-extract",
+  "depth": 2
+ },
+ {
+  "name": "claim link",
+  "slug": "claim-link",
+  "depth": 2
+ },
+ {
+  "name": "claim list",
+  "slug": "claim-list",
+  "depth": 2
+ },
+ {
+  "name": "claim show",
+  "slug": "claim-show",
+  "depth": 2
+ },
+ {
+  "name": "clone",
+  "slug": "clone",
+  "depth": 1
+ },
+ {
+  "name": "commit",
+  "slug": "commit",
+  "depth": 1
+ },
+ {
+  "name": "config",
+  "slug": "config",
+  "depth": 1
+ },
+ {
+  "name": "config get",
+  "slug": "config-get",
+  "depth": 2
+ },
+ {
+  "name": "config list",
+  "slug": "config-list",
+  "depth": 2
+ },
+ {
+  "name": "config set",
+  "slug": "config-set",
+  "depth": 2
+ },
+ {
+  "name": "config unset",
+  "slug": "config-unset",
+  "depth": 2
+ },
+ {
+  "name": "dataset",
+  "slug": "dataset",
+  "depth": 1
+ },
+ {
+  "name": "dataset add",
+  "slug": "dataset-add",
+  "depth": 2
+ },
+ {
+  "name": "dataset add-external",
+  "slug": "dataset-add-external",
+  "depth": 2
+ },
+ {
+  "name": "dataset diff",
+  "slug": "dataset-diff",
+  "depth": 2
+ },
+ {
+  "name": "dataset list",
+  "slug": "dataset-list",
+  "depth": 2
+ },
+ {
+  "name": "dataset overlap",
+  "slug": "dataset-overlap",
+  "depth": 2
+ },
+ {
+  "name": "dataset show",
+  "slug": "dataset-show",
+  "depth": 2
+ },
+ {
+  "name": "decision",
+  "slug": "decision",
+  "depth": 1
+ },
+ {
+  "name": "decision add",
+  "slug": "decision-add",
+  "depth": 2
+ },
+ {
+  "name": "decision timeline",
+  "slug": "decision-timeline",
+  "depth": 2
+ },
+ {
+  "name": "diff",
+  "slug": "diff",
+  "depth": 1
+ },
+ {
+  "name": "doctor",
+  "slug": "doctor",
+  "depth": 1
+ },
+ {
+  "name": "experiments",
+  "slug": "experiments",
+  "depth": 1
+ },
+ {
+  "name": "experiments compare",
+  "slug": "experiments-compare",
+  "depth": 2
+ },
+ {
+  "name": "experiments import",
+  "slug": "experiments-import",
+  "depth": 2
+ },
+ {
+  "name": "experiments list",
+  "slug": "experiments-list",
+  "depth": 2
+ },
+ {
+  "name": "experiments recover",
+  "slug": "experiments-recover",
+  "depth": 2
+ },
+ {
+  "name": "experiments show",
+  "slug": "experiments-show",
+  "depth": 2
+ },
+ {
+  "name": "export",
+  "slug": "export",
+  "depth": 1
+ },
+ {
+  "name": "fetch",
+  "slug": "fetch",
+  "depth": 1
+ },
+ {
+  "name": "fsck",
+  "slug": "fsck",
+  "depth": 1
+ },
+ {
+  "name": "gc",
+  "slug": "gc",
+  "depth": 1
+ },
+ {
+  "name": "graph",
+  "slug": "graph",
+  "depth": 1
+ },
+ {
+  "name": "graph ancestors",
+  "slug": "graph-ancestors",
+  "depth": 2
+ },
+ {
+  "name": "graph descendants",
+  "slug": "graph-descendants",
+  "depth": 2
+ },
+ {
+  "name": "graph export",
+  "slug": "graph-export",
+  "depth": 2
+ },
+ {
+  "name": "graph impact",
+  "slug": "graph-impact",
+  "depth": 2
+ },
+ {
+  "name": "graph orphans",
+  "slug": "graph-orphans",
+  "depth": 2
+ },
+ {
+  "name": "graph path",
+  "slug": "graph-path",
+  "depth": 2
+ },
+ {
+  "name": "graph review",
+  "slug": "graph-review",
+  "depth": 2
+ },
+ {
+  "name": "graph show",
+  "slug": "graph-show",
+  "depth": 2
+ },
+ {
+  "name": "graph stale",
+  "slug": "graph-stale",
+  "depth": 2
+ },
+ {
+  "name": "hypothesis",
+  "slug": "hypothesis",
+  "depth": 1
+ },
+ {
+  "name": "hypothesis add",
+  "slug": "hypothesis-add",
+  "depth": 2
+ },
+ {
+  "name": "hypothesis link",
+  "slug": "hypothesis-link",
+  "depth": 2
+ },
+ {
+  "name": "hypothesis list",
+  "slug": "hypothesis-list",
+  "depth": 2
+ },
+ {
+  "name": "hypothesis status",
+  "slug": "hypothesis-status",
+  "depth": 2
+ },
+ {
+  "name": "import",
+  "slug": "import",
+  "depth": 1
+ },
+ {
+  "name": "init",
+  "slug": "init",
+  "depth": 1
+ },
+ {
+  "name": "log",
+  "slug": "log",
+  "depth": 1
+ },
+ {
+  "name": "login",
+  "slug": "login",
+  "depth": 1
+ },
+ {
+  "name": "manuscript",
+  "slug": "manuscript",
+  "depth": 1
+ },
+ {
+  "name": "manuscript add",
+  "slug": "manuscript-add",
+  "depth": 2
+ },
+ {
+  "name": "manuscript diff",
+  "slug": "manuscript-diff",
+  "depth": 2
+ },
+ {
+  "name": "manuscript history",
+  "slug": "manuscript-history",
+  "depth": 2
+ },
+ {
+  "name": "manuscript sections",
+  "slug": "manuscript-sections",
+  "depth": 2
+ },
+ {
+  "name": "merge",
+  "slug": "merge",
+  "depth": 1
+ },
+ {
+  "name": "note",
+  "slug": "note",
+  "depth": 1
+ },
+ {
+  "name": "note add",
+  "slug": "note-add",
+  "depth": 2
+ },
+ {
+  "name": "pull",
+  "slug": "pull",
+  "depth": 1
+ },
+ {
+  "name": "push",
+  "slug": "push",
+  "depth": 1
+ },
+ {
+  "name": "release",
+  "slug": "release",
+  "depth": 1
+ },
+ {
+  "name": "release create",
+  "slug": "release-create",
+  "depth": 2
+ },
+ {
+  "name": "release diff",
+  "slug": "release-diff",
+  "depth": 2
+ },
+ {
+  "name": "release list",
+  "slug": "release-list",
+  "depth": 2
+ },
+ {
+  "name": "release show",
+  "slug": "release-show",
+  "depth": 2
+ },
+ {
+  "name": "remote",
+  "slug": "remote",
+  "depth": 1
+ },
+ {
+  "name": "remote add",
+  "slug": "remote-add",
+  "depth": 2
+ },
+ {
+  "name": "remote remove",
+  "slug": "remote-remove",
+  "depth": 2
+ },
+ {
+  "name": "reproduce",
+  "slug": "reproduce",
+  "depth": 1
+ },
+ {
+  "name": "restore",
+  "slug": "restore",
+  "depth": 1
+ },
+ {
+  "name": "review",
+  "slug": "review",
+  "depth": 1
+ },
+ {
+  "name": "review add",
+  "slug": "review-add",
+  "depth": 2
+ },
+ {
+  "name": "review respond",
+  "slug": "review-respond",
+  "depth": 2
+ },
+ {
+  "name": "rm",
+  "slug": "rm",
+  "depth": 1
+ },
+ {
+  "name": "run",
+  "slug": "run",
+  "depth": 1
+ },
+ {
+  "name": "show",
+  "slug": "show",
+  "depth": 1
+ },
+ {
+  "name": "status",
+  "slug": "status",
+  "depth": 1
+ },
+ {
+  "name": "switch",
+  "slug": "switch",
+  "depth": 1
+ },
+ {
+  "name": "tag",
+  "slug": "tag",
+  "depth": 1
+ },
+ {
+  "name": "tag create",
+  "slug": "tag-create",
+  "depth": 2
+ },
+ {
+  "name": "tag delete",
+  "slug": "tag-delete",
+  "depth": 2
+ },
+ {
+  "name": "watch",
+  "slug": "watch",
+  "depth": 1
+ }
+]

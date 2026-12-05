@@ -103,6 +103,7 @@ def exp_default(ctx: typer.Context):
 @exp_app.command("list")
 @handle
 def exp_list(status: str = typer.Option(None), group: str = typer.Option(None), rev: str = typer.Option(None)):
+    """List runs with status, group and final metrics."""
     r = repo()
     runs = r.find_entities("run", rev)
     rows = []
@@ -124,6 +125,7 @@ def exp_list(status: str = typer.Option(None), group: str = typer.Option(None), 
 @exp_app.command("show")
 @handle
 def exp_show(run_id: str, logs: bool = typer.Option(False, "--logs")):
+    """Show everything recorded for a run (use --logs for stdout/stderr)."""
     r = repo()
     eid = r.resolve_entity(run_id, "run")
     d = r.entity_head(eid)["data"]
@@ -284,6 +286,7 @@ def ds_add_external(name: str = typer.Option(..., "--name"), uri: str = typer.Op
 @ds_app.command("list")
 @handle
 def ds_list(rev: str = typer.Option(None)):
+    """List datasets with their current version, record count and splits."""
     r = repo()
     rows = [{"id": n.id, "name": n.data.get("name"), "version": n.data.get("version_label"),
              "records": n.data.get("records"), "splits": n.data.get("splits"), "kind": n.data.get("kind")}
@@ -295,6 +298,7 @@ def ds_list(rev: str = typer.Option(None)):
 @ds_app.command("show")
 @handle
 def ds_show(dataset: str):
+    """Show a dataset's current version and its version history."""
     r = repo()
     eid = r.resolve_entity(dataset, "dataset")
     hist = r.entity_history(eid)
@@ -347,6 +351,7 @@ def art_add(path: str, kind: str = typer.Option("result", "--kind", help="figure
             title: str = typer.Option(None), produced_by: str = typer.Option(None, "--produced-by"),
             label: str = typer.Option(None, "--label", help="Manuscript label, e.g. tab:main"),
             large: bool = typer.Option(False, "--large")):
+    """Register a file as a research artifact (figure, table, model, result, code, config)."""
     r = repo()
     if kind not in ("figure", "table", "model", "result", "code", "config", "preprocessing"):
         raise ValidationError("unsupported kind")
@@ -382,6 +387,7 @@ def art_add_external(path: str, uri: str = typer.Option(...), digest: str = type
 @art_app.command("list")
 @handle
 def art_list(kind: str = typer.Option(None)):
+    """List registered artifacts, optionally of one kind."""
     r = repo()
     kinds = [kind] if kind else ["figure", "table", "model", "result", "code", "config"]
     rows = [{"id": n.id, "kind": n.type, "title": n.title, "path": n.data.get("path")}
@@ -415,6 +421,7 @@ def hyp_default(ctx: typer.Context):
 @handle
 def hyp_add(statement: str, title: str = typer.Option(None), rationale: str = typer.Option(""),
             status: str = typer.Option("proposed")):
+    """Record a hypothesis (status starts as proposed)."""
     eid = R.add_hypothesis(repo(), statement, title=title, rationale=rationale, status=status)
     emit({"hypothesis": eid}, lambda d: console.print(f"added hypothesis {eid}"))
 
@@ -422,6 +429,7 @@ def hyp_add(statement: str, title: str = typer.Option(None), rationale: str = ty
 @hyp_app.command("list")
 @handle
 def hyp_list(status: str = typer.Option(None)):
+    """List hypotheses with their status and number of linked runs."""
     r = repo()
     g = r.load_graph()
     rows = []
@@ -439,6 +447,7 @@ def hyp_list(status: str = typer.Option(None)):
 @handle
 def hyp_status(hypothesis: str, status: str = typer.Argument(..., help=" | ".join(R.HYPOTHESIS_STATES)),
                reason: str = typer.Option("", "--reason", "-r")):
+    """Change a hypothesis' status, keeping the full status history."""
     r = repo()
     eid = r.resolve_entity(hypothesis, "hypothesis")
     R.set_hypothesis_status(r, eid, status, reason)
@@ -448,6 +457,7 @@ def hyp_status(hypothesis: str, status: str = typer.Argument(..., help=" | ".joi
 @hyp_app.command("link")
 @handle
 def hyp_link(hypothesis: str, run_id: str, outcome: str = typer.Option("tests", help="tests|supports|contradicts")):
+    """Link a run to a hypothesis as a test, support or contradiction."""
     r = repo()
     R.link_run_to_hypothesis(r, r.resolve_entity(run_id, "run"), r.resolve_entity(hypothesis, "hypothesis"), outcome)
     emit({"linked": True}, lambda d: console.print(f"linked {run_id} ({outcome}) → {hypothesis}"))
@@ -471,6 +481,7 @@ def claim_add(text: str, category: str = typer.Option("other", "--category"),
               metric: str = typer.Option(None, "--metric"), value: float = typer.Option(None, "--value",
                                                                                          help="Number as written"),
               scale: float = typer.Option(None, "--scale", help="100 if the text shows a percentage of a 0–1 metric")):
+    """Register a scientific claim, optionally binding its number to the run and metric that produced it."""
     r = repo()
     src = {}
     if source:
@@ -500,6 +511,7 @@ def claim_add(text: str, category: str = typer.Option("other", "--category"),
 @claim_app.command("list")
 @handle
 def claim_list(category: str = typer.Option(None), evidence: str = typer.Option(None, help="none|supported|contradicted")):
+    """List claims with their category, evidence status and source location."""
     r = repo()
     g = r.load_graph()
     rows = []
@@ -541,6 +553,7 @@ def claim_show(claim: str):
 def claim_link(claim: str, evidence: str, metric: str = typer.Option(None), value: float = typer.Option(None),
                scale: float = typer.Option(1.0), decimals: int = typer.Option(None),
                contradicts: bool = typer.Option(False, "--contradicts")):
+    """Link a claim to supporting (or contradicting) evidence, optionally binding a quoted value."""
     r = repo()
     R.link_evidence(r, r.resolve_entity(claim, "claim"), r.resolve_entity(evidence),
                     relation="contradicts" if contradicts else "supports", metric=metric, quoted_value=value,
@@ -610,6 +623,7 @@ def note_default(ctx: typer.Context):
 @handle
 def note_add(body: str, title: str = typer.Option(None), tag: list[str] = typer.Option(None, "--tag"),
              about: list[str] = typer.Option(None, "--about")):
+    """Add a research note, optionally about specific entities."""
     r = repo()
     eid = R.add_note(r, body, title=title, tags=tag, about=[r.resolve_entity(a) for a in about or []])
     emit({"note": eid}, lambda d: console.print(f"added note {eid}"))
@@ -634,6 +648,7 @@ def dec_default(ctx: typer.Context):
 def dec_add(title: str, context: str = typer.Option(""), alternative: list[str] = typer.Option(None, "--alternative"),
             rationale: str = typer.Option(""), evidence: list[str] = typer.Option(None, "--evidence"),
             supersedes: str = typer.Option(None), status: str = typer.Option("accepted")):
+    """Record a research decision with context, alternatives and rationale."""
     r = repo()
     eid = R.add_decision(r, title, context=context, alternatives=alternative, rationale=rationale,
                          evidence=[r.resolve_entity(e) for e in evidence or []],
@@ -676,6 +691,7 @@ def rev_default(ctx: typer.Context):
 def rev_add(text: str, reviewer: str = typer.Option(..., "--reviewer"), release: str = typer.Option(None),
             section: str = typer.Option(None), about: list[str] = typer.Option(None, "--about"),
             severity: str = typer.Option("major")):
+    """Record a reviewer comment on a submission."""
     r = repo()
     eid = R.add_review_comment(r, text, reviewer=reviewer, release=release, section=section, severity=severity,
                                about=[r.resolve_entity(a) for a in about or []])
@@ -686,6 +702,7 @@ def rev_add(text: str, reviewer: str = typer.Option(..., "--reviewer"), release:
 @handle
 def rev_respond(comment: str, text: str, status: str = typer.Option("addressed"),
                 change: list[str] = typer.Option(None, "--change", help="Entity changed in response")):
+    """Record a rebuttal response to a reviewer comment."""
     r = repo()
     eid = R.add_rebuttal(r, r.resolve_entity(comment, "review_comment"), text, status=status,
                          changes=[r.resolve_entity(c) for c in change or []],
@@ -714,6 +731,7 @@ def rel_default(ctx: typer.Context, name: str = typer.Option(None, "--name", hel
 @handle
 def rel_create(name: str, kind: str = typer.Option("submission"), rev: str = typer.Option("HEAD"),
                message: str = typer.Option("", "-m")):
+    """Create an immutable release (submission, revision, camera-ready, …) of a commit."""
     r = repo()
     if r.status(include_untracked=False).has_staged:
         console.print("[yellow]note:[/] staged changes are not part of the release; it captures the committed state")
@@ -727,6 +745,7 @@ def rel_create(name: str, kind: str = typer.Option("submission"), rev: str = typ
 @rel_app.command("list")
 @handle
 def rel_list():
+    """List releases."""
     rows = list_releases(repo())
     emit(rows, lambda rs: _table("Releases", ["name", "kind", "commit", "created", "runs"],
                                  [[x["name"], x["kind"], short(x["commit"]), x["created_at"], x["runs"]] for x in rs]))
@@ -735,6 +754,7 @@ def rel_list():
 @rel_app.command("show")
 @handle
 def rel_show(name: str):
+    """Show everything a release captured."""
     emit(get_release(repo(), name))
 
 
@@ -787,6 +807,7 @@ def _node_line(g, nid):
 @handle
 def graph_show(entity: str = typer.Argument(None), depth: int = typer.Option(1), rev: str = typer.Option(None),
                types: list[str] = typer.Option(None, "--type")):
+    """Show the research graph, or the neighborhood of one entity."""
     r = repo()
     g = r.load_graph(rev)
     if entity:
@@ -831,6 +852,7 @@ def graph_descendants(entity: str, depth: int = typer.Option(None)):
 @graph_app.command("path")
 @handle
 def graph_path(src: str, dst: str):
+    """Show dependency paths from one entity to another."""
     r = repo()
     g = r.load_graph()
     paths = g.dependency_paths(r.resolve_entity(src), r.resolve_entity(dst))
@@ -840,6 +862,7 @@ def graph_path(src: str, dst: str):
 @graph_app.command("impact")
 @handle
 def graph_impact(entity: str):
+    """Show everything that may be affected if an entity changes."""
     from rvc_intel.impact import impact
 
     r = repo()
@@ -853,6 +876,7 @@ def graph_impact(entity: str):
 @graph_app.command("orphans")
 @handle
 def graph_orphans(types: list[str] = typer.Option(None, "--type")):
+    """List entities with no relationships."""
     g = repo().load_graph()
     emit(g.orphans(types), lambda xs: [console.print(_node_line(g, x)) for x in xs] or console.print("none"))
 
@@ -860,6 +884,7 @@ def graph_orphans(types: list[str] = typer.Option(None, "--type")):
 @graph_app.command("stale")
 @handle
 def graph_stale():
+    """List dependencies pinned to a version that is no longer current."""
     g = repo().load_graph()
     rows = [{"edge": e.key, "pinned": e.target_version if e.type not in ("SUPPORTS", "CONTRADICTS", "TESTS") else e.source_version}
             for e in g.stale_edges()]
@@ -892,6 +917,7 @@ def graph_review(edge: str = typer.Argument(None), accept: bool = typer.Option(F
 @handle
 def graph_export(fmt: str = typer.Option("json", "--format", help="json | dot | graphml"), rev: str = typer.Option(None),
                  out: Path = typer.Option(None, "--out")):
+    """Export the research graph as JSON, Graphviz DOT or GraphML."""
     g = repo().load_graph(rev)
     if fmt == "json":
         text = json.dumps({"nodes": [{"id": n.id, "type": n.type, "version": n.version_id, "data": n.data}
@@ -1067,6 +1093,7 @@ def ms_default(ctx: typer.Context):
 @ms_app.command("add")
 @handle
 def ms_add(root: str, title: str = typer.Option(None), venue: str = typer.Option(None)):
+    """Register a manuscript (LaTeX, Markdown, notebook, text or PDF) by its root file."""
     from rvc_intel.manuscripts import register_manuscript
 
     eid = register_manuscript(repo(), root, title=title, venue=venue)
@@ -1076,6 +1103,7 @@ def ms_add(root: str, title: str = typer.Option(None), venue: str = typer.Option
 @ms_app.command("sections")
 @handle
 def ms_sections(manuscript: str = typer.Argument(None), rev: str = typer.Option(None)):
+    """Show the parsed structure: sections, floats, citations and parser warnings."""
     from rvc_intel.manuscripts import find_manuscript
     from rvc_intel.state import ResearchState
 
@@ -1097,6 +1125,7 @@ def ms_sections(manuscript: str = typer.Argument(None), rev: str = typer.Option(
 @ms_app.command("history")
 @handle
 def ms_history(manuscript: str = typer.Argument(None)):
+    """List the commits in which the manuscript's files changed."""
     from rvc_intel.manuscripts import manuscript_history
 
     h = manuscript_history(repo(), manuscript)

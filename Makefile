@@ -49,10 +49,10 @@ clean:
 	rm -rf var dist .pytest_cache
 
 docs:             ## build the documentation website (strict) into var/docs-site
-	NO_MKDOCS_2_WARNING=1 uv run --with mkdocs-material mkdocs build -f apps/docs/mkdocs.yml
+	NO_MKDOCS_2_WARNING=1 uv run --with mkdocs --with pymdown-extensions mkdocs build -f apps/docs/mkdocs.yml
 
 docs-serve:       ## live-reloading docs site on http://localhost:8001
-	NO_MKDOCS_2_WARNING=1 uv run --with mkdocs-material mkdocs serve -f apps/docs/mkdocs.yml -a 127.0.0.1:8001
+	NO_MKDOCS_2_WARNING=1 uv run --with mkdocs --with pymdown-extensions mkdocs serve -f apps/docs/mkdocs.yml -a 127.0.0.1:8001
 
-docs-gen:         ## regenerate OpenAPI + CLI reference pages from the code
+docs-gen:         ## regenerate the OpenAPI and per-command CLI reference pages
 	uv run python scripts/gen_docs.py

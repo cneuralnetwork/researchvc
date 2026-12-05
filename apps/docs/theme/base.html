@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page and page.is_homepage %}{{ config.site_name }} docs{% elif page and page.title %}{{ page.title|striptags }} · {{ config.site_name }} docs{% else %}{{ config.site_name }} docs{% endif %}</title>
+<meta name="description" content="{% if page and page.meta.description %}{{ page.meta.description }}{% else %}{{ config.site_description }}{% endif %}">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="{{ 'assets/logo.svg'|url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="{{ 'assets/site.css'|url }}">
+</head>
+<body class="{% block body_class %}{% endblock %}" data-base="{{ base_url }}">
+<a class="skip" href="#main">Skip to content</a>
+{% block banner %}{% endblock %}
+{% include "partials/header.html" %}
+{% block body %}{% endblock %}
+{% include "partials/footer.html" %}
+{% include "partials/search.html" %}
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="search-scrim" data-close-drawer></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Documentation menu">
+    <button type="button" class="icon-btn close" data-close-drawer aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    {% include "partials/sidenav.html" %}
+  </div>
+</div>
+<script src="{{ 'assets/site.js'|url }}" defer></script>
+</body>
+</html>

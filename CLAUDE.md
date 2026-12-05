@@ -10,6 +10,7 @@ Read `PROGRESS.md` first (state, test results, open work), then this file.
   with `docker run -d --name rvc-test-s3 -p 58333:8333 chrislusf/seaweedfs server -s3`.
 * Web: `cd apps/web && npm run lint && npm run typecheck && npm test && npm run build`;
   e2e needs API on :8000 seeded (`scripts/seed_demo.py --server`) and `npm start`, then `npm run test:e2e`.
+* Docs site: `make docs-serve` (:8001; restart it after editing `apps/docs/hooks.py`), `make docs` (strict), `make docs-gen` after CLI/API changes.
 * Never `pkill -f` patterns that match your own shell command line.
 
 ## Critical invariants (do not break)

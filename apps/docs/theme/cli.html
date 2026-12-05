@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body_class %}cli-page{% endblock %}
+{% block body %}
+<div class="wrap-wide">
+<div class="doc">
+  <nav aria-label="CLI commands" class="sidenav">
+    <label for="cmdfilter" class="group-label" style="display:block;margin-bottom:10px">CLI COMMANDS</label>
+    <input id="cmdfilter" class="cmd-filter" type="text" placeholder="filter…" autocomplete="off">
+    <div class="cmd-list">
+      <a href="{{ 'reference/cli/'|url }}"{% if page.url == 'reference/cli/' %} aria-current="page"{% endif %}>overview</a>
+      {%- for c in config.extra.cli_commands %}
+      <a href="{{ ('reference/cli/' ~ c.slug ~ '/')|url }}" class="d{{ c.depth }}" data-cmd="{{ c.name }}"{% if page.url == 'reference/cli/' ~ c.slug ~ '/' %} aria-current="page"{% endif %}>{{ c.name }}</a>
+      {%- endfor %}
+    </div>
+  </nav>
+  <main class="content" id="main">
+    <details class="mobile-toc"><summary><span><span data-mtoc-t></span></span><span class="hint">on this page ▾</span></summary><nav class="toc" aria-label="On this page (mobile)">{% set numbered = false %}{% include "partials/toc.html" %}</nav></details>
+    {% if page.meta.kicker %}<div class="page-kicker">[ REFERENCE ] {{ page.meta.kicker }}</div>{% endif %}
+    <article class="prose">
+      {{ page.content }}
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page">{% set numbered = false %}{% include "partials/toc.html" %}</aside>
+</div>
+</div>
+{% endblock %}

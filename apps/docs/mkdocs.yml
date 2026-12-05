@@ -1,43 +1,22 @@
 site_name: ResearchVC
-site_description: Version control for scientific research — experiments, datasets, manuscripts, claims and evidence.
+site_description: Guides, references and specifications for the rvc CLI, the Python SDK and the self-hosted ResearchVC server.
 site_url: http://localhost:8001/
 docs_dir: ../../docs
 site_dir: ../../var/docs-site
 strict: true
-copyright: ResearchVC · Apache-2.0 (intended) · Demo data is synthetic
-repo_url: ""
-edit_uri: ""
+copyright: Apache-2.0 intended · demo data is synthetic
 
 theme:
-  name: material
-  custom_dir: overrides
-  logo: assets/logo.svg
-  favicon: assets/logo.svg
-  font: {text: Inter, code: JetBrains Mono}
-  palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: custom
-      accent: custom
-      toggle: {icon: material/weather-night, name: Switch to dark mode}
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: custom
-      accent: custom
-      toggle: {icon: material/weather-sunny, name: Switch to light mode}
-  features:
-    - navigation.tabs
-    - navigation.sections
-    - navigation.top
-    - navigation.indexes
-    - navigation.footer
-    - search.suggest
-    - search.highlight
-    - content.code.copy
-    - content.tabs.link
-    - toc.follow
+  name: null
+  custom_dir: theme
+  static_templates: [404.html]
 
-extra_css: [assets/extra.css]
+watch: [theme, hooks.py, data]
+
+hooks:
+  - hooks.py
+
+extra: {}
 
 nav:
   - Home: index.md
@@ -50,7 +29,7 @@ nav:
       - Deployment: deployment.md
       - Troubleshooting: troubleshooting.md
   - Reference:
-      - CLI reference: cli-reference.md
+      - CLI reference: reference/cli/index.md
       - REST API endpoints: api/README.md
       - API explorer: api/explorer.md
   - Specifications:
@@ -72,25 +51,26 @@ nav:
           - 0004 Audit tiers & claims: adr/0004-audit-tiers-and-claims.md
           - 0005 S3 dev service: adr/0005-s3-dev-service.md
 
+validation:
+  nav:
+    omitted_files: ignore   # per-command CLI pages are reached from the CLI sidebar, not the nav
+
 markdown_extensions:
   - admonition
   - attr_list
   - md_in_html
   - tables
   - def_list
-  - toc: {permalink: true}
+  - toc: {permalink: "#"}
   - pymdownx.details
-  - pymdownx.highlight: {anchor_linenums: true}
+  - pymdownx.highlight: {use_pygments: true, pygments_lang_class: true}
   - pymdownx.inlinehilite
   - pymdownx.tabbed: {alternate_style: true}
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+          format: !!python/name:pymdownx.superfences.fence_div_format
 
 plugins:
   - search

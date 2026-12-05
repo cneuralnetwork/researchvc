@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body_class %}doc-page{% endblock %}
+{% block body %}
+<div class="wrap-wide">
+<div class="doc">
+  {% include "partials/sidenav.html" %}
+  <main class="content" id="main">
+    <details class="mobile-toc"><summary><span><span data-mtoc-t></span></span><span class="hint">on this page ▾</span></summary><nav class="toc" aria-label="On this page (mobile)">{% set numbered = true %}{% include "partials/toc.html" %}</nav></details>
+    {% if page.meta.kicker %}<div class="page-kicker">[ {{ page.meta.kicker.split(' · ')[0] }} ] {{ page.meta.kicker.split(' · ')[1:]|join(' · ') }}</div>{% endif %}
+    <article class="prose">
+      {{ page.content }}
+    </article>
+    {% if page.previous_page or page.next_page %}
+    <nav class="pager" aria-label="Previous and next page">
+      {% if page.previous_page %}<a href="{{ page.previous_page.url|url }}"><span class="lab">← PREVIOUS</span><span class="t">{{ page.previous_page.title }}</span></a>{% endif %}
+      {% if page.next_page %}<a class="next" href="{{ page.next_page.url|url }}"><span class="lab">NEXT →</span><span class="t">{{ page.next_page.title }}</span></a>{% endif %}
+    </nav>
+    {% endif %}
+    {% if page.file %}<p class="page-meta">docs/{{ page.file.src_uri }}</p>{% endif %}
+  </main>
+  <aside class="toc" aria-label="On this page">{% set numbered = true %}{% include "partials/toc.html" %}</aside>
+</div>
+</div>
+{% endblock %}

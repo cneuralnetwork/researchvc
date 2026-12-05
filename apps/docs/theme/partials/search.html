@@ -1,0 +1,20 @@
+<div class="search-dialog" id="search" aria-hidden="true">
+  <div class="search-scrim" data-close-search></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the docs">
+    <div class="search-input-row">
+      <span class="caret" aria-hidden="true">›</span>
+      <label for="search-q" class="sr-only">Search</label>
+      <input id="search-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search commands, concepts, specs…" aria-controls="search-results">
+      <button type="button" class="esc-btn" data-close-search>esc</button>
+    </div>
+    <div class="search-chips" role="group" aria-label="Filter results">
+      <button type="button" data-cat="all" aria-pressed="true">all</button>
+      <button type="button" data-cat="guides" aria-pressed="false">guides</button>
+      <button type="button" data-cat="cli" aria-pressed="false">cli</button>
+      <button type="button" data-cat="api" aria-pressed="false">rest api</button>
+      <button type="button" data-cat="specs" aria-pressed="false">specs</button>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Results"></div>
+    <div class="search-foot"><span><kbd>↑↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>tab</kbd> filter</span></div>
+  </div>
+</div>

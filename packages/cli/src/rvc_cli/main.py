@@ -371,6 +371,7 @@ def branch_default(ctx: typer.Context):
 @branch_app.command("list")
 @handle
 def branch_list():
+    """List research branches and their latest commits."""
     r = repo()
     cur = r.current_branch()
     data = [{"name": n, "commit": v, "current": n == cur,
@@ -383,6 +384,7 @@ def branch_list():
 @handle
 def branch_create(name: str, start: str = typer.Argument("HEAD"),
                   switch: bool = typer.Option(False, "--switch", "-s", help="Switch to the new branch")):
+    """Create a research branch at a revision (optionally switching to it)."""
     r = repo()
     if switch:
         cid = r.switch_new(name, start)
@@ -395,6 +397,7 @@ def branch_create(name: str, start: str = typer.Argument("HEAD"),
 @branch_app.command("delete")
 @handle
 def branch_delete(name: str, force: bool = typer.Option(False, "--force", "-D")):
+    """Delete a branch; unmerged branches need --force (history stays recoverable)."""
     repo().delete_branch(name, force=force)
     emit({"deleted": name}, lambda d: console.print(f"deleted branch {name}"))
 
@@ -402,6 +405,7 @@ def branch_delete(name: str, force: bool = typer.Option(False, "--force", "-D"))
 @branch_app.command("rename")
 @handle
 def branch_rename(old: str, new: str):
+    """Rename a research branch."""
     repo().rename_branch(old, new)
     emit({"renamed": [old, new]}, lambda d: console.print(f"renamed {old} → {new}"))
 
@@ -572,6 +576,7 @@ def tag_default(ctx: typer.Context):
 @tag_app.command("create")
 @handle
 def tag_create(name: str, rev: str = typer.Argument("HEAD"), message: str = typer.Option(None, "-m")):
+    """Create an immutable tag at a revision."""
     oid = repo().create_tag(name, rev, message)
     emit({"tag": name, "id": oid}, lambda d: console.print(f"tagged {short(oid)} as {name}"))
 
@@ -579,6 +584,7 @@ def tag_create(name: str, rev: str = typer.Argument("HEAD"), message: str = type
 @tag_app.command("delete")
 @handle
 def tag_delete(name: str):
+    """Delete a tag (the commit it pointed to is unaffected)."""
     repo().delete_tag(name)
     emit({"deleted": name}, lambda d: console.print(f"deleted tag {name}"))
 
@@ -612,6 +618,7 @@ def _parse_value(v: str):
 @config_app.command("get")
 @handle
 def config_get(key: str):
+    """Print one configuration value."""
     v = repo().config_get(key)
     emit({"key": key, "value": v}, lambda d: console.print(str(v)))
 
@@ -619,6 +626,7 @@ def config_get(key: str):
 @config_app.command("set")
 @handle
 def config_set(key: str, value: str):
+    """Set a configuration value (API keys are refused; use environment variables)."""
     r = repo()
     if key.startswith("ai.") and any(s in key.lower() for s in ("key", "token", "secret")):
         raise ValidationError("API keys are not stored in repository config",
@@ -630,6 +638,7 @@ def config_set(key: str, value: str):
 @config_app.command("unset")
 @handle
 def config_unset(key: str):
+    """Remove a configuration value."""
     repo().config_unset(key)
     emit({"unset": key}, lambda d: console.print(f"unset {key}"))
 
@@ -637,6 +646,7 @@ def config_unset(key: str):
 @config_app.command("list")
 @handle
 def config_list():
+    """Show the whole repository configuration."""
     emit(repo().config)
 
 
