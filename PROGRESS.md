@@ -43,6 +43,8 @@ Not run: the API Docker image after the wheel-install fix, the web Docker image,
   (Anthropic SDK, OpenAI/OpenRouter/compatible, Gemini, Ollama, mock).
 * Phase 6: Next.js workspace — all 14 sections, assistant, command palette, inspector,
   themes, graph explorer, manuscript viewer with claim/stale markers.
+  Public landing page at `/` (`components/landing/`); docs/source links via
+  `NEXT_PUBLIC_RVC_DOCS_URL` / `NEXT_PUBLIC_RVC_REPO_URL` at build time.
 * Phase 7: integration adapters (GitHub, HF, W&B, MLflow, DVC, Jupyter, editor), comments,
   invitations, review requests, branch protection, activity feed.
 * Phase 8: security tests, benchmarks (two perf bugs fixed), Docker/Compose/Makefile/CI, docs.

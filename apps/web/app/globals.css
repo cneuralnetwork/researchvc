@@ -109,6 +109,40 @@
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+  /* Landing page (always dark, independent of the workspace theme). Fonts come from next/font. */
+  --color-lp-bg: #08090b;
+  --color-lp-panel: #0c0e11;
+  --color-lp-raised: #111317;
+  --color-lp-chip: #16191e;
+  --color-lp-line: #1a1d22;
+  --color-lp-line-strong: #2a2e35;
+  --color-lp-fg: #ecedee;
+  --color-lp-muted: #a4aab2;
+  --color-lp-subtle: #8a9099;
+  --color-lp-faint: #6e747d;
+  --color-lp-ghost: #4e545c;
+  --color-lp-accent: #c6f432;
+  --color-lp-stale: #ff6a2b;
+  --color-lp-warn: #e5c14a;
+  --font-lp-display: var(--font-lp-display-face), "Inter", system-ui, sans-serif;
+  --font-lp-sans: var(--font-lp-sans-face), system-ui, sans-serif;
+  --font-lp-serif: var(--font-lp-serif-face), Georgia, serif;
+  --font-lp-mono: var(--font-lp-mono-face), ui-monospace, monospace;
+}
+
+/* Landing page backdrops */
+.lp-dots {
+  background-image: radial-gradient(#1c2026 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.lp-dots-sm {
+  background-image: radial-gradient(#1a1d22 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.lp-grid {
+  background-image: linear-gradient(#121418 1px, transparent 1px), linear-gradient(90deg, #121418 1px, transparent 1px);
+  background-size: 80px 80px;
 }
 
 html,

@@ -41,6 +41,15 @@ class Settings(BaseSettings):
     data_retention_days: int | None = None
     demo_mode: bool = False
 
+    @field_validator("database_url")
+    @classmethod
+    def _db_url(cls, v: str) -> str:
+        # Hosting providers (Render, Heroku, …) hand out postgres:// or postgresql:// URLs; we ship psycopg 3.
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix):]
+        return v
+
     @field_validator("auth_mode")
     @classmethod
     def _auth_mode(cls, v: str) -> str:

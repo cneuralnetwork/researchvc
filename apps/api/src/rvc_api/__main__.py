@@ -7,7 +7,7 @@ def main() -> None:
     import uvicorn
 
     uvicorn.run("rvc_api.main:app", host=os.environ.get("RVC_HOST", "0.0.0.0"),  # noqa: S104 — container default
-                port=int(os.environ.get("RVC_PORT", "8000")), proxy_headers=True,
+                port=int(os.environ.get("RVC_PORT") or os.environ.get("PORT") or "8000"), proxy_headers=True,
                 forwarded_allow_ips=os.environ.get("RVC_FORWARDED_ALLOW_IPS", "127.0.0.1"))
 
 
