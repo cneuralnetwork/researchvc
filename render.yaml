@@ -29,7 +29,7 @@ services:
       - key: RVC_FORWARDED_ALLOW_IPS  # behind Render's proxy
         value: "*"
       - key: RVC_PUBLIC_URL           # update if Render assigns a different hostname
-        value: https://researchvc-api.onrender.com
+        value: https://api.researchvc.xyz
 
 databases:
   - name: researchvc-db
