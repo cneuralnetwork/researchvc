@@ -28,7 +28,7 @@ services:
         value: /data/storage
       - key: RVC_FORWARDED_ALLOW_IPS  # behind Render's proxy
         value: "*"
-      - key: RVC_PUBLIC_URL           # update if Render assigns a different hostname
+      - key: RVC_PUBLIC_URL           # custom domain (Render subdomain: researchvc-api.onrender.com)
         value: https://api.researchvc.xyz
 
 databases:
