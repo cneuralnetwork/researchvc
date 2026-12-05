@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -25,7 +26,8 @@ def _git(*args: str) -> str | None:
 
 def on_config(config, **kwargs):
     extra = config["extra"]
-    extra["git"] = {"branch": _git("rev-parse", "--abbrev-ref", "HEAD") or "main",
+    branch = os.environ.get("VERCEL_GIT_COMMIT_REF") or _git("rev-parse", "--abbrev-ref", "HEAD")
+    extra["git"] = {"branch": branch if branch and branch != "HEAD" else "main",
                     "sha": _git("rev-parse", "--short=7", "HEAD") or ""}
     data = HERE / "data" / "cli.json"
     extra["cli_commands"] = json.loads(data.read_text()) if data.exists() else []

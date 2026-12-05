@@ -1,0 +1,4 @@
+# Docs site build (Vercel project root: apps/docs). Same versions as `make docs`.
+mkdocs==1.6.1
+pymdown-extensions==13.1.2
+Markdown==3.11.4

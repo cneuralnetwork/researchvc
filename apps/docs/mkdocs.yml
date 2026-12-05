@@ -1,6 +1,7 @@
 site_name: ResearchVC
 site_description: Guides, references and specifications for the rvc CLI, the Python SDK and the self-hosted ResearchVC server.
-site_url: http://localhost:8001/
+site_url: https://docs.researchvc.xyz/
+repo_url: https://github.com/cneuralnetwork/researchvc
 docs_dir: ../../docs
 site_dir: ../../var/docs-site
 strict: true
@@ -16,7 +17,8 @@ watch: [theme, hooks.py, data]
 hooks:
   - hooks.py
 
-extra: {}
+extra:
+  site_url_public: https://researchvc.xyz
 
 nav:
   - Home: index.md

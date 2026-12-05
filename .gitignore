@@ -16,3 +16,4 @@ coverage/
 /tmp/
 apps/web/test-results/
 apps/web/playwright-report/
+apps/docs/site/

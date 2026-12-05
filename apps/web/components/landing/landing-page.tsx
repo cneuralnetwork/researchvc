@@ -692,7 +692,7 @@ function Footer() {
       [
         ["Quickstart", docs("quickstart/")],
         ["Concepts", docs("concepts/")],
-        ["CLI reference", docs("cli-reference/")],
+        ["CLI reference", docs("reference/cli/")],
         ["Python SDK", docs("sdk/")],
       ],
     ],

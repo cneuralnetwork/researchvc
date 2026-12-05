@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "python3 -m pip install -r requirements.txt",
+  "buildCommand": "NO_MKDOCS_2_WARNING=1 python3 -m mkdocs build -d site",
+  "outputDirectory": "site",
+  "cleanUrls": false,
+  "trailingSlash": true
+}
